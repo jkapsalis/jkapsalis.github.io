@@ -108,8 +108,9 @@ main > .section:first-child { padding-top: 1.5rem; }
 .home .site-nav { background: none; }
 .photo { --u: calc(max(100vw / 1920, 100vh / 944) / var(--far)); position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(rgb(8 8 12 / 0.84), rgb(8 8 12 / 0.7) 4rem, transparent 10rem), url("cat-wide.jpg") 0 100% / cover; }
 /* Falling petals. --x and --y are where each one starts, in photo pixels; --u is one photo pixel.
-   Each one falls out at the bottom and comes back at the top */
-.photo i { --f: calc((var(--y) + 80) / 1104); position: absolute; left: calc((var(--x) - 40) * var(--u)); bottom: calc((904 - var(--y)) * var(--u)); width: calc(80 * var(--u)); height: calc(80 * var(--u)); background: url("petals.png") calc(var(--p) / 3 * 100%) 0 / 400% 100%; }
+   Each one falls out at the bottom and comes back at height --a: above the screen, or under the tree.
+   --o is how bright it is: lower in the shade */
+.photo i { --fall: calc(1024 - var(--a)); --f: calc((var(--y) - var(--a)) / var(--fall)); opacity: var(--o); position: absolute; left: calc((var(--x) - 40) * var(--u)); bottom: calc((904 - var(--y)) * var(--u)); width: calc(80 * var(--u)); height: calc(80 * var(--u)); background: url("petals.png") calc(var(--p) / 3 * 100%) 0 / 400% 100%; }
 
 /* The name is in the top bar; this heading is only for screen readers and search engines */
 .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -155,8 +156,9 @@ main > .section:first-child { padding-top: 1.5rem; }
 }
 @keyframes scroll { 0%, 66.33% { transform: none; } 75.90% { transform: translateY(-27px); } 82.38% { transform: translateY(-54px); } 89.94% { transform: translateY(-81px); } 90.84% { transform: translateY(-108px); } 91.73% { transform: translateY(-135px); } 92.63% { transform: translateY(-162px); } 93.52% { transform: translateY(-189px); } 100.00% { transform: translateY(-216px); } }
 @keyframes fall {
-  from { translate: calc(var(--f) * 190 * var(--u)) calc(var(--f) * -1104 * var(--u)); rotate: calc(var(--f) * var(--r) * -1turn); }
-  to { translate: calc((var(--f) - 1) * 190 * var(--u)) calc((1 - var(--f)) * 1104 * var(--u)); rotate: calc((1 - var(--f)) * var(--r) * 1turn); }
+  from { translate: calc(var(--f) * 190 * var(--u)) calc(var(--f) * var(--fall) * -1 * var(--u)); rotate: calc(var(--f) * var(--r) * -1turn); opacity: 0; }
+  8% { opacity: var(--o); }
+  to { translate: calc((var(--f) - 1) * 190 * var(--u)) calc((1 - var(--f)) * var(--fall) * var(--u)); rotate: calc((1 - var(--f)) * var(--r) * 1turn); }
 }
 @keyframes sway {
   0%, 100% { transform: none; animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1); }
