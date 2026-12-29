@@ -19,7 +19,7 @@ projects/tsql/              T-SQL attribute updates
 assets/                     Shared CSS, fonts, the photo and the BJJ dot videos
 ```
 
-Plain HTML and CSS, plus one small script for the terminal (`assets/terminal.js`). No build step. Preview locally:
+Plain HTML and CSS, plus one small script for the terminal (`assets/terminal.js`) and a few lines on the experience page that count the months of the current job. No build step. Preview locally:
 
 ```bash
 python3 -m http.server 8000

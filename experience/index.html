@@ -38,12 +38,15 @@
 </div></header>
 
 <main id="main" class="wrap">
-  <section class="section">
-  <ul class="rows">
+  <ol class="timeline">
     <li id="netcompany">
-      <div><h2>Netcompany</h2><p>Athens, Greece</p><p class="side">Nov 2025 – Present</p></div>
+      <p class="when"><b>Nov 2025 – Present</b>Athens, Greece</p>
       <div>
-        <h3>System Engineer</h3>
+        <div class="job">
+          <h2>System Engineer at <span>Netcompany</span></h2>
+          <p class="months" data-since="2025-11">14 months</p>
+        </div>
+        <p class="stack">Terraform, Azure DevOps, Azure Container Apps, Backstage, AIX, Linux, IBM Cloud, Zabbix, ELK, Azure Key Vault</p>
         <ul>
           <li>Deploy and support an AI platform on Microsoft Azure with Terraform and Azure DevOps, and integrate its Azure Container Apps environment into a Backstage developer platform.</li>
           <li>Monitor, maintain and patch AIX and Linux systems on hybrid IBM Cloud infrastructure with Zabbix and ELK, and write self-healing scripts for them.</li>
@@ -54,9 +57,13 @@
       </div>
     </li>
     <li id="cite-sa">
-      <div><h2>Cite SA</h2><p>Athens, Greece</p><p class="side">Mar 2025 – Nov 2025</p></div>
+      <p class="when"><b>Mar 2025 – Nov 2025</b>Athens, Greece</p>
       <div>
-        <h3>Software Engineer</h3>
+        <div class="job">
+          <h2>Software Engineer at <span>Cite SA</span></h2>
+          <p class="months">9 months</p>
+        </div>
+        <p class="stack">ASP.NET, Apache Airflow, MySQL, S3, Docker, Keycloak</p>
         <ul>
           <li>Connected the ASP.NET backend of an EU-funded data platform to Apache Airflow and MySQL.</li>
           <li>Automated data ingestion with Airflow DAGs that read from S3 and load through the API, with rollback and email notifications.</li>
@@ -65,17 +72,20 @@
       </div>
     </li>
     <li id="web2learn">
-      <div><h2>Web2Learn</h2><p>Remote</p><p class="side">Jan 2025 – Mar 2025</p></div>
+      <p class="when"><b>Jan 2025 – Mar 2025</b>Remote</p>
       <div>
-        <h3>Software Engineer Intern</h3>
+        <div class="job">
+          <h2>Software Engineer Intern at <span>Web2Learn</span></h2>
+          <p class="months">3 months</p>
+        </div>
+        <p class="stack">Python, FastAPI</p>
         <ul>
           <li>Developed REST APIs with Python and FastAPI for an EU-funded project, including use cases built on its course and skill recommendations.</li>
           <li>Analyzed the most in-demand skills in the Computer Science job market and served the results through FastAPI.</li>
         </ul>
       </div>
     </li>
-  </ul>
-  </section>
+  </ol>
 </main>
 
 <footer class="site-footer">
@@ -89,5 +99,11 @@
   </div>
 </footer>
 
+<script>
+// The current job: count its months up to today, first and last month included
+const job = document.querySelector('[data-since]'), now = new Date();
+const [year, month] = job.dataset.since.split('-');
+job.textContent = `${(now.getFullYear() - year) * 12 + now.getMonth() + 2 - month} months`;
+</script>
 </body>
 </html>

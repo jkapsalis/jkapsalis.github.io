@@ -43,88 +43,114 @@
       <h2><a href="saltstack/">SaltStack master &amp; minions</a></h2>
       <p>Install a Salt master on Oracle Linux, connect minion VMs, accept their keys and run remote commands from one place. Groundwork for central package and update policies.</p>
       <p class="stack">SaltStack, Oracle Linux 9.5, firewalld, dnf</p>
-      <div class="flow" role="img" aria-label="A Salt master controls two minions"><b class="key">Salt master</b><i class="stub"></i><span class="fan"><b>Minion 1</b><b>Minion 2</b></span></div>
-      <p><a href="https://github.com/jkapsalis/saltstack_learning">Source on GitHub</a></p>
+      <p class="links"><a href="saltstack/">Open the guide</a> <a href="https://github.com/jkapsalis/saltstack_learning">Source on GitHub</a></p>
     </div>
-    <ol class="steps" aria-label="Steps">
-      <li><a href="saltstack/#step-0"><span class="num">0</span><span>Install the Salt Stack on Oracle Linux 9.5 VM</span></a></li>
-      <li><a href="saltstack/#step-1"><span class="num">1</span><span>Configure the Salt Master (192.168.56.107)</span></a></li>
-      <li><a href="saltstack/#step-2"><span class="num">2</span><span>Set Up Salt Minions (new VMs)</span></a></li>
-      <li><a href="saltstack/#my-configuration-guideline"><span class="num"></span><span>My Configuration guideline</span></a></li>
-      <li><a href="saltstack/#quick-troubleshooting"><span class="num"></span><span>Quick Troubleshooting</span></a></li>
-    </ol>
+    <div class="board">
+      <div class="flow" role="img" aria-label="A Salt master controls two minions"><b class="key">Salt master</b><i class="stub"></i><span class="fan"><b>Minion 1</b><b>Minion 2</b></span></div>
+      <details>
+        <summary>Jump to a step</summary>
+        <ol class="steps" aria-label="Steps">
+          <li><a href="saltstack/#step-0"><span class="num">0</span><span>Install the Salt Stack on Oracle Linux 9.5 VM</span></a></li>
+          <li><a href="saltstack/#step-1"><span class="num">1</span><span>Configure the Salt Master (192.168.56.107)</span></a></li>
+          <li><a href="saltstack/#step-2"><span class="num">2</span><span>Set Up Salt Minions (new VMs)</span></a></li>
+          <li><a href="saltstack/#my-configuration-guideline"><span class="num"></span><span>My Configuration guideline</span></a></li>
+          <li><a href="saltstack/#quick-troubleshooting"><span class="num"></span><span>Quick Troubleshooting</span></a></li>
+        </ol>
+      </details>
+    </div>
   </section>
   <section class="index-lab">
     <div>
       <h2><a href="elk-stack/">ELK Stack + Filebeat on Docker</a></h2>
       <p>A single-command Elasticsearch, Logstash, Kibana and Filebeat lab. Filebeat ships Docker container logs and host syslog through a Logstash pipeline into Elasticsearch.</p>
       <p class="stack">Elasticsearch 8.13, Logstash, Kibana, Filebeat, Docker Compose</p>
-      <div class="flow" role="img" aria-label="Filebeat sends logs to Logstash, then Elasticsearch, then Kibana"><b>Filebeat</b><i></i><b>Logstash</b><i></i><b class="key">Elasticsearch</b><i></i><b>Kibana</b></div>
-      <p><a href="https://github.com/jkapsalis/ELK-stack-setup-docker">Source on GitHub</a></p>
+      <p class="links"><a href="elk-stack/">Open the guide</a> <a href="https://github.com/jkapsalis/ELK-stack-setup-docker">Source on GitHub</a></p>
     </div>
-    <ol class="steps" aria-label="Steps">
-      <li><a href="elk-stack/#step-0"><span class="num">0</span><span>Prerequisites</span></a></li>
-      <li><a href="elk-stack/#step-1"><span class="num">1</span><span>Clone and configure</span></a></li>
-      <li><a href="elk-stack/#step-2"><span class="num">2</span><span>Start Elasticsearch first</span></a></li>
-      <li><a href="elk-stack/#step-3"><span class="num">3</span><span>Set the kibana_system password</span></a></li>
-      <li><a href="elk-stack/#step-4"><span class="num">4</span><span>Start the full stack</span></a></li>
-      <li><a href="elk-stack/#step-5"><span class="num">5</span><span>How the pipeline works</span></a></li>
-      <li><a href="elk-stack/#step-6"><span class="num">6</span><span>Send test data</span></a></li>
-      <li><a href="elk-stack/#useful-commands"><span class="num"></span><span>Useful commands</span></a></li>
-    </ol>
+    <div class="board">
+      <div class="flow" role="img" aria-label="Filebeat sends logs to Logstash, then Elasticsearch, then Kibana"><b>Filebeat</b><i></i><b>Logstash</b><i></i><b class="key">Elasticsearch</b><i></i><b>Kibana</b></div>
+      <details>
+        <summary>Jump to a step</summary>
+        <ol class="steps" aria-label="Steps">
+          <li><a href="elk-stack/#step-0"><span class="num">0</span><span>Prerequisites</span></a></li>
+          <li><a href="elk-stack/#step-1"><span class="num">1</span><span>Clone and configure</span></a></li>
+          <li><a href="elk-stack/#step-2"><span class="num">2</span><span>Start Elasticsearch first</span></a></li>
+          <li><a href="elk-stack/#step-3"><span class="num">3</span><span>Set the kibana_system password</span></a></li>
+          <li><a href="elk-stack/#step-4"><span class="num">4</span><span>Start the full stack</span></a></li>
+          <li><a href="elk-stack/#step-5"><span class="num">5</span><span>How the pipeline works</span></a></li>
+          <li><a href="elk-stack/#step-6"><span class="num">6</span><span>Send test data</span></a></li>
+          <li><a href="elk-stack/#useful-commands"><span class="num"></span><span>Useful commands</span></a></li>
+        </ol>
+      </details>
+    </div>
   </section>
   <section class="index-lab">
     <div>
       <h2><a href="vault-pki/">Vault PKI Interface Manager</a></h2>
       <p>One PowerShell script runs a local certificate authority on HashiCorp Vault. It starts Vault in Docker, builds the CA, and issues, revokes and exports certificates from a menu.</p>
       <p class="stack">HashiCorp Vault, PowerShell, OpenSSL, Docker</p>
-      <div class="flow" role="img" aria-label="One script drives a Vault certificate authority that issues certificates"><b class="key">One script</b><i></i><b>Vault CA</b><i></i><b>Certificates</b></div>
-      <p><a href="https://github.com/jkapsalis/Vault_setup_automation">Source on GitHub</a></p>
+      <p class="links"><a href="vault-pki/">Open the guide</a> <a href="https://github.com/jkapsalis/Vault_setup_automation">Source on GitHub</a></p>
     </div>
-    <ol class="steps" aria-label="Steps">
-      <li><a href="vault-pki/#step-1"><span class="num">1</span><span>Download and run</span></a></li>
-      <li><a href="vault-pki/#step-2"><span class="num">2</span><span>What the script does on start-up</span></a></li>
-      <li><a href="vault-pki/#step-3"><span class="num">3</span><span>The menu</span></a></li>
-      <li><a href="vault-pki/#step-4"><span class="num">4</span><span>A typical session</span></a></li>
-      <li><a href="vault-pki/#under-the-hood"><span class="num"></span><span>Under the hood</span></a></li>
-      <li><a href="vault-pki/#quick-troubleshooting"><span class="num"></span><span>Quick troubleshooting</span></a></li>
-    </ol>
+    <div class="board">
+      <div class="flow" role="img" aria-label="One script drives a Vault certificate authority that issues certificates"><b class="key">One script</b><i></i><b>Vault CA</b><i></i><b>Certificates</b></div>
+      <details>
+        <summary>Jump to a step</summary>
+        <ol class="steps" aria-label="Steps">
+          <li><a href="vault-pki/#step-1"><span class="num">1</span><span>Download and run</span></a></li>
+          <li><a href="vault-pki/#step-2"><span class="num">2</span><span>What the script does on start-up</span></a></li>
+          <li><a href="vault-pki/#step-3"><span class="num">3</span><span>The menu</span></a></li>
+          <li><a href="vault-pki/#step-4"><span class="num">4</span><span>A typical session</span></a></li>
+          <li><a href="vault-pki/#under-the-hood"><span class="num"></span><span>Under the hood</span></a></li>
+          <li><a href="vault-pki/#quick-troubleshooting"><span class="num"></span><span>Quick troubleshooting</span></a></li>
+        </ol>
+      </details>
+    </div>
   </section>
   <section class="index-lab">
     <div>
       <h2><a href="pacemaker/">Pacemaker HA web cluster</a></h2>
       <p>Two Oracle Linux nodes share a floating IP. Pacemaker runs nginx on the active node and moves it to the standby when that node fails. Includes the problems I hit and their fixes.</p>
       <p class="stack">Pacemaker, Corosync, pcs, nginx, Oracle Linux 9</p>
-      <div class="flow" role="img" aria-label="A floating IP points to node1, active, or node2, standby"><b class="key">Floating IP</b><i class="stub"></i><span class="fan"><b>node1, active</b><b>node2, standby</b></span></div>
+      <p class="links"><a href="pacemaker/">Open the guide</a></p>
     </div>
-    <ol class="steps" aria-label="Steps">
-      <li><a href="pacemaker/#step-0"><span class="num">0</span><span>Name resolution</span></a></li>
-      <li><a href="pacemaker/#step-1"><span class="num">1</span><span>Install the cluster stack</span></a></li>
-      <li><a href="pacemaker/#step-2"><span class="num">2</span><span>Create the cluster</span></a></li>
-      <li><a href="pacemaker/#step-3"><span class="num">3</span><span>Prepare nginx</span></a></li>
-      <li><a href="pacemaker/#step-4"><span class="num">4</span><span>Create the cluster resources</span></a></li>
-      <li><a href="pacemaker/#step-5"><span class="num">5</span><span>Test failover</span></a></li>
-      <li><a href="pacemaker/#problems-i-hit-and-how-i"><span class="num"></span><span>Problems I hit and how I fixed them</span></a></li>
-    </ol>
+    <div class="board">
+      <div class="flow" role="img" aria-label="A floating IP points to node1, active, or node2, standby"><b class="key">Floating IP</b><i class="stub"></i><span class="fan"><b>node1, active</b><b>node2, standby</b></span></div>
+      <details>
+        <summary>Jump to a step</summary>
+        <ol class="steps" aria-label="Steps">
+          <li><a href="pacemaker/#step-0"><span class="num">0</span><span>Name resolution</span></a></li>
+          <li><a href="pacemaker/#step-1"><span class="num">1</span><span>Install the cluster stack</span></a></li>
+          <li><a href="pacemaker/#step-2"><span class="num">2</span><span>Create the cluster</span></a></li>
+          <li><a href="pacemaker/#step-3"><span class="num">3</span><span>Prepare nginx</span></a></li>
+          <li><a href="pacemaker/#step-4"><span class="num">4</span><span>Create the cluster resources</span></a></li>
+          <li><a href="pacemaker/#step-5"><span class="num">5</span><span>Test failover</span></a></li>
+          <li><a href="pacemaker/#problems-i-hit-and-how-i"><span class="num"></span><span>Problems I hit and how I fixed them</span></a></li>
+        </ol>
+      </details>
+    </div>
   </section>
   <section class="index-lab">
     <div>
       <h2><a href="tsql/">T-SQL attribute updates</a></h2>
       <p>Two SQL Server tasks on an employee-attribute model, one with a cursor and one set-based, with before and after tables that show exactly what changed.</p>
       <p class="stack">T-SQL, SQL Server, SSMS</p>
-      <div class="flow" role="img" aria-label="A link table connects employees to attributes"><b>Employee</b><i></i><b class="key">EmployeeAttribute</b><i></i><b>Attribute</b></div>
-      <p><a href="https://github.com/jkapsalis/T-sql-project">Source on GitHub</a></p>
+      <p class="links"><a href="tsql/">Open the guide</a> <a href="https://github.com/jkapsalis/T-sql-project">Source on GitHub</a></p>
     </div>
-    <ol class="steps" aria-label="Steps">
-      <li><a href="tsql/#step-0"><span class="num">0</span><span>Starting data</span></a></li>
-      <li><a href="tsql/#step-1"><span class="num">1</span><span>Task 1 — Weight = Thin for everyone</span></a></li>
-      <li><a href="tsql/#step-2"><span class="num">2</span><span>Task 2 — Height = Short for supervisors</span></a></li>
-      <li><a href="tsql/#final-state"><span class="num"></span><span>Final state</span></a></li>
-      <li><a href="tsql/#cursor-vs-set-based"><span class="num"></span><span>Cursor vs set-based</span></a></li>
-    </ol>
+    <div class="board">
+      <div class="flow" role="img" aria-label="A link table connects employees to attributes"><b>Employee</b><i></i><b class="key">EmployeeAttribute</b><i></i><b>Attribute</b></div>
+      <details>
+        <summary>Jump to a step</summary>
+        <ol class="steps" aria-label="Steps">
+          <li><a href="tsql/#step-0"><span class="num">0</span><span>Starting data</span></a></li>
+          <li><a href="tsql/#step-1"><span class="num">1</span><span>Task 1 — Weight = Thin for everyone</span></a></li>
+          <li><a href="tsql/#step-2"><span class="num">2</span><span>Task 2 — Height = Short for supervisors</span></a></li>
+          <li><a href="tsql/#final-state"><span class="num"></span><span>Final state</span></a></li>
+          <li><a href="tsql/#cursor-vs-set-based"><span class="num"></span><span>Cursor vs set-based</span></a></li>
+        </ol>
+      </details>
+    </div>
   </section>
 
-  <section class="section">
+  <section class="section split">
   <h2>More labs on GitHub</h2>
   <ul class="rows">
     <li><h3><a href="https://github.com/jkapsalis/free-ipa-centralized-auth-system">FreeIPA centralized authentication</a></h3><p class="plain">One login for every Linux host: a central user directory, Kerberos single sign-on, sudo rules and host-based access control.</p></li>
