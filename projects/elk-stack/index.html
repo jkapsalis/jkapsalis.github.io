@@ -59,36 +59,27 @@
   </nav>
 
   <article>
-  <div class="topology">
-    <div class="topology-title">Data flow · docker network "elk"</div>
-    <div class="topo-row">
-      <div class="node">
-        <div class="node-label">Shipper</div>
-        <div class="node-main">Filebeat</div>
-        <div class="node-sub">container + host</div>
-      </div>
-      <div class="arrow right" aria-hidden="true"></div>
-      <div class="node">
-        <div class="node-label">Pipeline</div>
-        <div class="node-main">Logstash</div>
-        <div class="node-sub">:5044 · :5000</div>
-      </div>
-      <div class="arrow right" aria-hidden="true"></div>
-      <div class="node key">
-        <div class="node-label">Store &amp; search</div>
-        <div class="node-main">Elasticsearch</div>
-        <div class="node-sub">:9200</div>
-      </div>
-      <div class="arrow right" aria-hidden="true"></div>
-      <div class="node">
-        <div class="node-label">UI</div>
-        <div class="node-main">Kibana</div>
-        <div class="node-sub">:5601</div>
-      </div>
-    </div>
-    <div class="port-note">
-      Security on (<span>basic license</span>) · TLS off inside the Docker network · lab use only
-    </div>
+  <div class="board">
+    <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="Container logs and syslog go into Filebeat, then to Logstash on port 5044 and Elasticsearch on port 9200. Kibana shows them on port 5601">
+      <rect class="zone" x="128" y="20" width="431" height="196"/>
+      <text x="142" y="42">docker network "elk"</text>
+      <text x="0" y="74">container logs</text>
+      <path class="wire" d="M116 70H143V106H158M152 101l6 5l-6 5"/>
+      <path class="pulse" d="M116 70H143V106H158" pathLength="100" style="--at:0.0s"/>
+      <text x="0" y="146">syslog</text>
+      <path class="wire" d="M54 142H143V106H158"/>
+      <path class="pulse" d="M54 142H143V106H158" pathLength="100" style="--at:-1.3s"/>
+      <path class="wire" d="M214 106H262M256 101l6 5l-6 5"/>
+      <path class="pulse" d="M214 106H262" pathLength="100" style="--at:-0.7s"/>
+      <path class="wire" d="M318 106H370M364 101l6 5l-6 5"/>
+      <path class="pulse" d="M318 106H370" pathLength="100" style="--at:-1.5s"/>
+      <path class="wire" d="M426 106H478M472 101l6 5l-6 5"/>
+      <path class="pulse" d="M426 106H478" pathLength="100" style="--at:-2.3s"/>
+      <rect class="box" x="158" y="78" width="56" height="56"/><image href="../../assets/logos/beats.svg" x="169" y="89" width="34" height="34"/><text x="186" y="157" class="name" text-anchor="middle">Filebeat</text><text x="186" y="177" text-anchor="middle">reads both</text>
+      <rect class="box" x="262" y="78" width="56" height="56"/><image href="../../assets/logos/logstash.svg" x="273" y="89" width="34" height="34"/><text x="290" y="157" class="name" text-anchor="middle">Logstash</text><text x="290" y="177" text-anchor="middle">:5044</text>
+      <rect class="box key" x="370" y="78" width="56" height="56"/><image href="../../assets/logos/elasticsearch.svg" x="381" y="89" width="34" height="34"/><text x="398" y="157" class="name" text-anchor="middle">Elasticsearch</text><text x="398" y="177" text-anchor="middle">:9200</text>
+      <rect class="box" x="478" y="78" width="56" height="56"/><image href="../../assets/logos/kibana.svg" x="489" y="89" width="34" height="34"/><text x="506" y="157" class="name" text-anchor="middle">Kibana</text><text x="506" y="177" text-anchor="middle">:5601</text>
+    </svg>
   </div>
 
   <div class="card">

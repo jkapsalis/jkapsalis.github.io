@@ -240,16 +240,28 @@ main > .section:first-child { padding-top: 1.5rem; }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes type { to { width: calc(var(--n) * 1ch + 2px); } }
 
-/* Small architecture drawings */
-.flow { display: flex; align-items: center; font: 400 0.84rem/1.3 var(--mono); }
-.flow b { padding: 0.6rem 0.8rem; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 400; white-space: nowrap; transition: background 0.15s, color 0.15s; }
-.flow .key { border-color: var(--accent); color: var(--bright); }
-.flow i { position: relative; flex: 0 1 2.5rem; min-width: 1rem; height: 1px; background: var(--line); }
-.flow i:not(.stub)::after, .flow .fan b::before { content: ""; position: absolute; right: 3px; top: 50%; width: 7px; height: 7px; border: solid var(--line); border-width: 1px 1px 0 0; transform: translateY(-50%) rotate(45deg); }
-.flow .fan { position: relative; display: grid; gap: 0.7rem; padding-left: 1.75rem; }
-.flow .fan::before { content: ""; position: absolute; left: 0; top: 1.15rem; bottom: 1.15rem; width: 1.75rem; border: 1px solid var(--line); border-right: 0; }
-.flow .fan b { position: relative; }
-.flow .fan b::before { right: auto; left: -11px; }
+/* Lab drawings: thin lines, real ports and addresses, and light that runs along the lines the way the work flows.
+   Without motion each one is a still drawing: T-SQL shows its result, the cluster shows node1 active */
+.graph { display: block; width: 100%; height: auto; padding: 1rem; font: 400 13px var(--mono); }
+.graph text { fill: var(--dim); }
+.graph .name { fill: var(--bright); font: 600 15px var(--ui); }
+.graph :is(.cmd, .ip, .who) { fill: var(--bright); }
+.graph .ok { fill: var(--good); font: 600 14px var(--ui); }
+.graph .off { fill: var(--dim); font: 600 14px var(--ui); opacity: 0; }
+.graph .node2 .off { opacity: 1; } .graph .node2 .on { opacity: 0; }
+.graph .box { fill: var(--ink); stroke: var(--line); }
+.graph .box.key { stroke: var(--accent); }
+.graph .zone { fill: none; stroke: var(--line); stroke-dasharray: 3 4; opacity: 0.7; }
+.graph path { fill: none; stroke: var(--line); stroke-width: 1.25; }
+.graph .beat { stroke-dasharray: 3 3; }
+.graph .to2 { visibility: hidden; }
+.graph .pulse { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 12 200; stroke-dashoffset: 12; }
+.graph :is(.grid, .file path) { stroke-width: 1; }
+.graph .file text { fill: var(--text); }
+.graph .cursor { stroke: var(--accent); stroke-width: 1.75; }
+.graph .row { fill: var(--surface2); opacity: 0; }
+.graph .old { opacity: 0; }
+.graph .update { fill: var(--amber); } .graph .insert { fill: var(--sky); }
 
 /* Plain rows: more labs */
 .rows { list-style: none; padding: 0; }
@@ -299,8 +311,6 @@ main > .section:first-child { padding-top: 1.5rem; }
 .links a + a { color: var(--soft); }
 .links a + a:hover { color: var(--bright); }
 .board { align-self: start; background: var(--surface); border: 1px solid var(--border); }
-.board .flow { justify-content: center; min-height: 9rem; padding: 1.25rem 1rem; }
-.board .flow b { background: var(--ink); }
 .board details { border: 0; border-top: 1px solid var(--border); }
 .board summary { display: flex; align-items: center; justify-content: space-between; list-style: none; color: var(--soft); font-weight: 400; }
 .board summary::-webkit-details-marker { display: none; }
@@ -327,7 +337,9 @@ main > .section:first-child { padding-top: 1.5rem; }
 
 article > h2 { display: flex; align-items: center; gap: 0.8rem; margin: 4rem 0 1.25rem; }
 article > h2 .num { flex: none; padding: 0.2em 0.5em; border: 1px solid var(--accent); color: var(--accent); font-size: 0.8em; }
-article > .topology + .card > h2 { margin-top: 0; }
+article > .board + .card > h2 { margin-top: 0; }
+article > .board { margin-bottom: 3rem; }
+article > .board .graph { max-width: 37rem; margin-inline: auto; }
 .card + .card { margin-top: 2.25rem; }
 .card > h2 { margin-bottom: 1rem; }
 .card > h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; margin-bottom: 0.75rem; }
@@ -372,30 +384,9 @@ tr:last-child td { border-bottom: 0; }
 .op-insert { color: var(--sky); }
 .op-none { color: var(--dim); }
 
-/* Topology drawings inside guides */
-.topology { background: var(--surface); border: 2px dashed var(--pink); padding: 1.5rem; margin-bottom: 3rem; text-align: center; }
-.topology-title { color: var(--dim); margin-bottom: 1.25rem; }
-.topo-row { display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
-.topo-row + .topo-row { margin-top: 0.6rem; }
-.node { min-width: 7.6rem; padding: 0.7rem 0.75rem; background: var(--bg); border: 1px solid var(--line); font-family: var(--mono); line-height: 1.45; }
-.node.key { border-color: var(--accent); }
-.node.future { border-style: dashed; }
-.node-label { color: var(--dim); font: 400 0.9rem var(--body); }
-.key .node-label { color: var(--accent); }
-.node-main { color: var(--bright); font-size: 0.88rem; font-weight: 600; }
-.node-sub { color: var(--dim); font-size: 0.78rem; }
-.arrow { flex: none; width: 1.4rem; height: 1.4rem; background: var(--dim); mask: var(--shape) center / contain no-repeat; }
-.arrow.right { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M1 10h17M13 5l5 5-5 5'/%3E%3C/svg%3E"); }
-.arrow.both, .arrow.vert { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M2 10h16M14 6l4 4-4 4M6 6l-4 4 4 4'/%3E%3C/svg%3E"); }
-.arrow.vert { transform: rotate(90deg); }
-.arrow.vert + .arrow.vert { margin-left: 7rem; }
-.port-note { color: var(--dim); font-size: 0.95rem; margin-top: 1.25rem; }
-.port-note span { color: var(--bright); font: 400 0.9em var(--mono); }
-
 figure { margin-top: 1.25rem; }
 figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); }
 figcaption { color: var(--dim); font-size: 0.95rem; margin-block: 0.5rem; }
-.topology figure img, .topology + figure img { margin-inline: auto; }
 
 details { border: 1px solid var(--border); }
 summary { cursor: pointer; padding: 0.85rem 1.1rem; color: var(--bright); font-weight: 600; }
@@ -419,19 +410,55 @@ details > .card-body { padding: 1.1rem; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
   .board details::details-content { height: 0; overflow: clip; transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.35s allow-discrete; }
   .board details[open]::details-content { height: auto; }
-  /* Pointing at a lab lights up its drawing in the direction the work flows */
-  .board .flow > *, .board .flow .fan b, .board .flow .fan::before, .board .flow i::after, .board .flow .fan b::before { transition: border-color 0.3s, background-color 0.3s; }
-  .flow > :nth-child(2) { transition-delay: 0.1s; } .flow > :nth-child(3) { transition-delay: 0.2s; } .flow > :nth-child(4) { transition-delay: 0.3s; }
-  .flow > :nth-child(5) { transition-delay: 0.4s; } .flow > :nth-child(6) { transition-delay: 0.5s; } .flow > :nth-child(7) { transition-delay: 0.6s; }
-  .flow > i::after { transition-delay: inherit; } .board .flow .fan::before { transition-delay: 0.2s; } .board .flow .fan b, .board .flow .fan b::before { transition-delay: 0.35s; }
+  .graph .pulse { animation: run 2.6s linear var(--at, 0s) infinite; }
+  /* Salt: the question goes out, then the answers come back */
+  .graph .ask { animation: ask 5s linear var(--at) infinite; } .graph .reply { animation: reply 5s linear var(--at) infinite; } .graph .answer { animation: answer 5s var(--at) infinite both; }
+  /* Vault: request, signature, files */
+  .graph .csr { animation: ask 6s linear infinite; } .graph .signed { animation: reply 6s linear infinite; } .graph .save { animation: save 6s linear infinite; } .graph .file path { animation: file 6s var(--at) infinite both; }
+  /* Cluster: node1 goes down, the IP and nginx move to node2, then node1 is back */
+  .graph .to1 { animation: to1 11s infinite; } .graph .to2 { animation: to2 11s infinite; }
+  .graph .pulse.to1 { animation: run 2.6s linear var(--at) infinite, to1 11s infinite; } .graph .pulse.to2 { animation: run 2.6s linear var(--at) infinite, to2 11s infinite; }
+  .graph .node1 :is(.box, .name, .on) { animation: fail 11s infinite; } .graph .node1 .on { animation-name: on1; } .graph .node1 .off { animation: off1 11s infinite; }
+  .graph .node2 .on { animation: on2 11s infinite; } .graph .node2 .off { animation: off2 11s infinite; }
+  .graph .nginx { animation: move 11s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  /* T-SQL: the cursor walks down the rows, then the set-based script changes its rows together */
+  .graph .row { animation: row 13s step-end infinite; } .graph .cursor { animation: cursor 13s step-end infinite; } .graph .pulse.all { animation: all 13s linear infinite; }
+  .graph .r1 .new { animation: new1 13s step-end infinite; } .graph .r1 .old { animation: old1 13s step-end infinite; } .graph .r3 .new { animation: new3 13s step-end infinite; } .graph .r3 .old { animation: old3 13s step-end infinite; } .graph .r4 .new { animation: new4 13s step-end infinite; } .graph .r4 .old { animation: old4 13s step-end infinite; } .graph .r5 .new { animation: new5 13s step-end infinite; } .graph .r5 .old { animation: old5 13s step-end infinite; } .graph .r6 .new { animation: new6 13s step-end infinite; } .graph .r6 .old { animation: old6 13s step-end infinite; } .graph .all .new { animation: new7 13s step-end infinite; } .graph .all .old { animation: old7 13s step-end infinite; }
   @supports (animation-timeline: view()) {
     .timeline::after { animation: grow linear both; animation-timeline: --jobs; }
     .timeline > li::before { animation: reach linear both; animation-timeline: --job; animation-range: cover 0% cover 5%; }
     body:not(.home, .labs) .site-nav { animation: solid linear both; animation-timeline: scroll(); animation-range: 0 6rem; }
   }
 }
-.index-lab:hover .flow > b, .index-lab:hover .flow .fan b, .index-lab:hover .flow .fan::before, .index-lab:hover .flow i::after, .index-lab:hover .flow .fan b::before { border-color: var(--accent); }
-.index-lab:hover .flow > i { background-color: var(--accent); }
+@keyframes run { to { stroke-dashoffset: -100; } }
+@keyframes ask { 0%, 4% { stroke-dashoffset: 12; } 24%, 100% { stroke-dashoffset: -100; } }
+@keyframes reply { 0%, 34% { stroke-dashoffset: 12; } 54%, 100% { stroke-dashoffset: -100; } }
+@keyframes save { 0%, 55% { stroke-dashoffset: 12; } 70%, 100% { stroke-dashoffset: -100; } }
+@keyframes answer { 0%, 26% { opacity: 0; } 32%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes file { 0%, 68% { stroke: var(--line); } 73%, 92% { stroke: var(--accent); } 100% { stroke: var(--line); } }
+@keyframes to1 { 0%, 42% { visibility: visible; } 43%, 88% { visibility: hidden; } 89%, 100% { visibility: visible; } }
+@keyframes to2 { 0%, 50% { visibility: hidden; } 51%, 84% { visibility: visible; } 85%, 100% { visibility: hidden; } }
+@keyframes fail { 0%, 40% { opacity: 1; } 44%, 76% { opacity: 0.35; } 80%, 100% { opacity: 1; } }
+@keyframes on1 { 0%, 40% { opacity: 1; } 42%, 88% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes off1 { 0%, 40% { opacity: 0; fill: var(--err); } 42%, 76% { opacity: 1; fill: var(--err); } 78%, 100% { opacity: 0; fill: var(--err); } }
+@keyframes on2 { 0%, 49% { opacity: 0; } 51%, 84% { opacity: 1; } 86%, 100% { opacity: 0; } }
+@keyframes off2 { 0%, 49% { opacity: 1; } 51%, 84% { opacity: 0; } 86%, 100% { opacity: 1; } }
+@keyframes move { 0%, 43% { transform: none; } 50%, 84% { transform: translateY(114px); } 91%, 100% { transform: none; } }
+@keyframes row { 0% { transform: translateY(0px); opacity: 1; } 7% { transform: translateY(28px); opacity: 1; } 14% { transform: translateY(56px); opacity: 1; } 21% { transform: translateY(84px); opacity: 1; } 28% { transform: translateY(112px); opacity: 1; } 35% { transform: translateY(140px); opacity: 1; } 42%, 100% { transform: translateY(140px); opacity: 0; } }
+@keyframes cursor { 0% { transform: translateY(0px); opacity: 1; } 7% { transform: translateY(28px); opacity: 1; } 14% { transform: translateY(56px); opacity: 1; } 21% { transform: translateY(84px); opacity: 1; } 28% { transform: translateY(112px); opacity: 1; } 35% { transform: translateY(140px); opacity: 1; } 42%, 100% { transform: translateY(140px); opacity: 0; } }
+@keyframes all { 0%, 50% { stroke-dashoffset: 12; } 57%, 100% { stroke-dashoffset: -100; } }
+@keyframes new1 { 0% { opacity: 0; } 3.5% { opacity: 1; } 97% { opacity: 0; } }
+@keyframes old1 { 0% { opacity: 1; } 3.5% { opacity: 0; } 97% { opacity: 1; } }
+@keyframes new3 { 0% { opacity: 0; } 17.5% { opacity: 1; } 97% { opacity: 0; } }
+@keyframes old3 { 0% { opacity: 1; } 17.5% { opacity: 0; } 97% { opacity: 1; } }
+@keyframes new4 { 0% { opacity: 0; } 24.5% { opacity: 1; } 97% { opacity: 0; } }
+@keyframes old4 { 0% { opacity: 1; } 24.5% { opacity: 0; } 97% { opacity: 1; } }
+@keyframes new5 { 0% { opacity: 0; } 31.5% { opacity: 1; } 97% { opacity: 0; } }
+@keyframes old5 { 0% { opacity: 1; } 31.5% { opacity: 0; } 97% { opacity: 1; } }
+@keyframes new6 { 0% { opacity: 0; } 38.5% { opacity: 1; } 97% { opacity: 0; } }
+@keyframes old6 { 0% { opacity: 1; } 38.5% { opacity: 0; } 97% { opacity: 1; } }
+@keyframes new7 { 0% { opacity: 0; } 55.5% { opacity: 1; } 97% { opacity: 0; } }
+@keyframes old7 { 0% { opacity: 1; } 55.5% { opacity: 0; } 97% { opacity: 1; } }
 @keyframes grow { to { transform: none; } }
 @keyframes reach { to { border-color: var(--accent); background: var(--accent); } }
 @keyframes solid { from { background: transparent; } }
@@ -451,14 +478,5 @@ details > .card-body { padding: 1.1rem; }
   .wrap { width: calc(100% - 2.5rem); }
   .board .steps { columns: 1; }
   .site-links a { padding-inline: 0.55rem; }
-  .flow { flex-direction: column; align-items: flex-start; }
-  .flow i { flex: none; min-width: 0; width: 1px; height: 1.1rem; margin-left: 1.5rem; }
-  .flow i:not(.stub)::after { right: auto; left: -3px; top: auto; bottom: 1px; transform: rotate(135deg); }
-  .flow .fan { padding: 0; grid-auto-flow: column; }
-  .flow .fan::before, .flow .fan b::before { display: none; }
-  .flow b { padding: 0.5rem 0.7rem; font-size: 0.8rem; }
-  .topo-row:not(:has(.vert)) { flex-direction: column; }
-  .node { width: 100%; max-width: 16rem; }
-  .arrow.right, .arrow.both { transform: rotate(90deg); }
   pre { font-size: 0.8rem; }
 }

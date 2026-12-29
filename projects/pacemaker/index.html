@@ -57,34 +57,27 @@
   </nav>
 
   <article>
-  <div class="topology">
-    <div class="topology-title">Lab topology</div>
-    <div class="topo-row">
-      <div class="node key">
-        <div class="node-label">Floating IP</div>
-        <div class="node-main">192.168.56.200</div>
-        <div class="node-sub">follows the active node</div>
-      </div>
-    </div>
-    <div class="topo-row">
-      <div class="arrow vert" aria-hidden="true"></div>
-    </div>
-    <div class="topo-row">
-      <div class="node">
-        <div class="node-label">node1 · active</div>
-        <div class="node-main">192.168.56.107</div>
-        <div class="node-sub">VIP + nginx</div>
-      </div>
-      <div class="arrow both" aria-hidden="true"></div>
-      <div class="node">
-        <div class="node-label">node2 · standby</div>
-        <div class="node-main">192.168.56.117</div>
-        <div class="node-sub">takes over on failure</div>
-      </div>
-    </div>
-    <div class="port-note">
-      Corosync heartbeat on <span>UDP 5405</span> over the host-only network · web on <span>TCP 80</span>
-    </div>
+  <div class="board">
+    <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="A request goes to the floating IP 192.168.56.200 and node1 answers. When node1 goes down, the IP and nginx move to node2">
+      <text x="0" y="109" class="name">curl</text>
+      <text x="0" y="130">your request</text>
+      <path class="wire" d="M100 118H124"/>
+      <path class="pulse" d="M100 118H124" pathLength="100"/>
+      <rect class="box key" x="124" y="90" width="138" height="56"/>
+      <text x="193" y="113" class="ip" text-anchor="middle">192.168.56.200</text>
+      <text x="193" y="133" text-anchor="middle">floating IP</text>
+      <rect class="zone" x="304" y="1" width="255" height="234"/>
+      <text x="318" y="22">Pacemaker cluster</text>
+      <path class="wire to1" d="M262 118H284V70H318M312 65l6 5l-6 5"/>
+      <path class="wire to2" d="M262 118H284V184H318M312 179l6 5l-6 5"/>
+      <path class="pulse to1" d="M262 118H284V70H318" pathLength="100" style="--at:-1.3s"/>
+      <path class="pulse to2" d="M262 118H284V184H318" pathLength="100" style="--at:-1.3s"/>
+      <g class="node1"><rect class="box" x="318" y="34" width="228" height="72"/><text x="376" y="65" class="name">node1</text><text x="376" y="86">192.168.56.107</text><text x="533" y="65" class="ok on" text-anchor="end">active</text><text x="533" y="65" class="off" text-anchor="end">down</text></g>
+      <g class="node2"><rect class="box" x="318" y="148" width="228" height="72"/><text x="376" y="179" class="name">node2</text><text x="376" y="200">192.168.56.117</text><text x="533" y="179" class="ok on" text-anchor="end">active</text><text x="533" y="179" class="off" text-anchor="end">standby</text></g>
+      <path class="wire beat" d="M432 106V148"/>
+      <text x="444" y="131">UDP 5405</text>
+      <g class="nginx"><image href="../../assets/logos/nginx.svg" x="332" y="54" width="32" height="32"/></g>
+    </svg>
   </div>
 
   <div class="card">

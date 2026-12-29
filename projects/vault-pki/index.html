@@ -59,30 +59,30 @@
   </nav>
 
   <article>
-  <div class="topology">
-    <div class="topology-title">What the script drives</div>
-    <div class="topo-row">
-      <div class="node key">
-        <div class="node-label">You run</div>
-        <div class="node-main">Vault-PKI-…ps1</div>
-        <div class="node-sub">menu + OpenSSL</div>
-      </div>
-      <div class="arrow right" aria-hidden="true"></div>
-      <div class="node">
-        <div class="node-label">It starts</div>
-        <div class="node-main">Vault · pki/</div>
-        <div class="node-sub">Docker, dev mode</div>
-      </div>
-      <div class="arrow right" aria-hidden="true"></div>
-      <div class="node">
-        <div class="node-label">You get</div>
-        <div class="node-main">.crt · .pfx</div>
-        <div class="node-sub">+ trusted root CA</div>
-      </div>
-    </div>
-    <div class="port-note">
-      Vault API &amp; UI on <span>http://localhost:8200</span> · PKI mount <span>pki/</span> · role <span>dev-role</span>
-    </div>
+  <div class="board">
+    <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="The script sends a certificate request to Vault, which runs in Docker. Vault signs it, and the script saves the certificate as .crt, chain and .pfx files">
+      <rect class="box key" x="1" y="52" width="186" height="78"/>
+      <image href="../../assets/logos/powershell.svg" x="15" y="71" width="40" height="40"/>
+      <text x="68" y="87" class="name">One script</text>
+      <text x="68" y="108">PowerShell</text>
+      <rect class="zone" x="330" y="16" width="229" height="138"/>
+      <text x="344" y="38">Docker</text>
+      <rect class="box" x="344" y="63" width="56" height="56"/><image href="../../assets/logos/vault.svg" x="355" y="74" width="34" height="34"/>
+      <text x="414" y="80" class="name">Vault CA</text>
+      <text x="414" y="100">localhost:8200</text>
+      <text x="414" y="120">PKI: pki/</text>
+      <path class="wire" d="M187 78H344M338 73l6 5l-6 5"/>
+      <path class="wire" d="M344 104H187M193 99l-6 5l6 5"/>
+      <text x="258" y="69" text-anchor="middle">CSR</text>
+      <text x="258" y="123" text-anchor="middle">signed</text>
+      <path class="pulse csr" d="M187 78H344" pathLength="100"/>
+      <path class="pulse signed" d="M344 104H187" pathLength="100"/>
+      <path class="wire" d="M94 130V198H150M144 193l6 5l-6 5"/>
+      <path class="pulse save" d="M94 130V198H150" pathLength="100"/>
+      <g class="file" style="--at:0.0s"><path d="M150.5 180.5h61l12 12v23h-73z"/><path d="M211.5 180.5v12h12"/><text x="164" y="203">.crt</text></g>
+      <g class="file" style="--at:0.12s"><path d="M236.5 180.5h111l12 12v23h-123z"/><path d="M347.5 180.5v12h12"/><text x="250" y="203">-chain.crt</text></g>
+      <g class="file" style="--at:0.24s"><path d="M372.5 180.5h61l12 12v23h-73z"/><path d="M433.5 180.5v12h12"/><text x="386" y="203">.pfx</text></g>
+    </svg>
   </div>
 
   <div class="card">

@@ -56,36 +56,34 @@
   </nav>
 
   <article>
-  <div class="topology">
-    <div class="topology-title">Lab Topology</div>
-    <div class="topo-row">
-      <div class="node key">
-        <div class="node-label">Salt Master</div>
-        <div class="node-main">192.168.56.107</div>
-        <div class="node-sub">salt-master (current VM)</div>
-      </div>
-    </div>
-    <div class="topo-row">
-      <div class="arrow vert" aria-hidden="true"></div>
-      <div class="arrow vert" aria-hidden="true"></div>
-    </div>
-    <div class="topo-row">
-      <div class="node">
-        <div class="node-label">Minion 1</div>
-        <div class="node-main">192.168.56.119</div>
-        <div class="node-sub">to be created</div>
-      </div>
-      <div class="node future">
-        <div class="node-label">Minion 2</div>
-        <div class="node-main">192.168.56.120</div>
-        <div class="node-sub">future VM</div>
-      </div>
-    </div>
-    <div class="port-note">
-      Ports required open on master:
-      <span>4505</span> (publish) &nbsp;·&nbsp;
-      <span>4506</span> (return)
-    </div>
+  <div class="board">
+    <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="The Salt master sends salt test.ping to both minions on port 4505, and each one answers True on port 4506">
+      <rect class="box key" x="1" y="28" width="164" height="180"/>
+      <image href="../../assets/logos/salt.svg" x="56" y="48" width="54" height="54"/>
+      <text x="83" y="130" class="name" text-anchor="middle">Salt master</text>
+      <text x="83" y="150" text-anchor="middle">192.168.56.107</text>
+      <text x="83" y="188" class="cmd" text-anchor="middle">salt '*' test.ping</text>
+      <rect class="box" x="336" y="28" width="223" height="70"/>
+      <text x="352" y="58" class="name">Minion 1</text>
+      <text x="352" y="79">192.168.56.119</text>
+      <text x="545" y="58" class="ok answer" text-anchor="end" style="--at:0.0s">True</text>
+      <path class="wire" d="M165 50H336M330 45l6 5l-6 5"/>
+      <path class="wire" d="M336 76H165M171 71l-6 5l6 5"/>
+      <path class="pulse ask" d="M165 50H336" pathLength="100" style="--at:0.0s"/>
+      <path class="pulse reply" d="M336 76H165" pathLength="100" style="--at:0.0s"/>
+      <text x="250" y="42" text-anchor="middle">4505 publish</text>
+      <text x="250" y="94" text-anchor="middle">4506 return</text>
+      <rect class="box" x="336" y="138" width="223" height="70"/>
+      <text x="352" y="168" class="name">Minion 2</text>
+      <text x="352" y="189">192.168.56.120</text>
+      <text x="545" y="168" class="ok answer" text-anchor="end" style="--at:0.25s">True</text>
+      <path class="wire" d="M165 160H336M330 155l6 5l-6 5"/>
+      <path class="wire" d="M336 186H165M171 181l-6 5l6 5"/>
+      <path class="pulse ask" d="M165 160H336" pathLength="100" style="--at:0.25s"/>
+      <path class="pulse reply" d="M336 186H165" pathLength="100" style="--at:0.25s"/>
+      <text x="250" y="152" text-anchor="middle">4505 publish</text>
+      <text x="250" y="204" text-anchor="middle">4506 return</text>
+    </svg>
   </div>
 
     <div class="card">

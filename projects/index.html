@@ -47,7 +47,33 @@
       <p class="links"><a href="saltstack/">Open the guide</a> <a href="https://github.com/jkapsalis/saltstack_learning">Source on GitHub</a></p>
     </div>
     <div class="board">
-      <div class="flow" role="img" aria-label="A Salt master controls two minions"><b class="key">Salt master</b><i class="stub"></i><span class="fan"><b>Minion 1</b><b>Minion 2</b></span></div>
+      <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="The Salt master sends salt test.ping to both minions on port 4505, and each one answers True on port 4506">
+          <rect class="box key" x="1" y="28" width="164" height="180"/>
+          <image href="../assets/logos/salt.svg" x="56" y="48" width="54" height="54"/>
+          <text x="83" y="130" class="name" text-anchor="middle">Salt master</text>
+          <text x="83" y="150" text-anchor="middle">192.168.56.107</text>
+          <text x="83" y="188" class="cmd" text-anchor="middle">salt '*' test.ping</text>
+          <rect class="box" x="336" y="28" width="223" height="70"/>
+          <text x="352" y="58" class="name">Minion 1</text>
+          <text x="352" y="79">192.168.56.119</text>
+          <text x="545" y="58" class="ok answer" text-anchor="end" style="--at:0.0s">True</text>
+          <path class="wire" d="M165 50H336M330 45l6 5l-6 5"/>
+          <path class="wire" d="M336 76H165M171 71l-6 5l6 5"/>
+          <path class="pulse ask" d="M165 50H336" pathLength="100" style="--at:0.0s"/>
+          <path class="pulse reply" d="M336 76H165" pathLength="100" style="--at:0.0s"/>
+          <text x="250" y="42" text-anchor="middle">4505 publish</text>
+          <text x="250" y="94" text-anchor="middle">4506 return</text>
+          <rect class="box" x="336" y="138" width="223" height="70"/>
+          <text x="352" y="168" class="name">Minion 2</text>
+          <text x="352" y="189">192.168.56.120</text>
+          <text x="545" y="168" class="ok answer" text-anchor="end" style="--at:0.25s">True</text>
+          <path class="wire" d="M165 160H336M330 155l6 5l-6 5"/>
+          <path class="wire" d="M336 186H165M171 181l-6 5l6 5"/>
+          <path class="pulse ask" d="M165 160H336" pathLength="100" style="--at:0.25s"/>
+          <path class="pulse reply" d="M336 186H165" pathLength="100" style="--at:0.25s"/>
+          <text x="250" y="152" text-anchor="middle">4505 publish</text>
+          <text x="250" y="204" text-anchor="middle">4506 return</text>
+        </svg>
       <details>
         <summary>Jump to a step</summary>
         <ol class="steps" aria-label="Steps">
@@ -69,7 +95,26 @@
       <p class="links"><a href="elk-stack/">Open the guide</a> <a href="https://github.com/jkapsalis/ELK-stack-setup-docker">Source on GitHub</a></p>
     </div>
     <div class="board">
-      <div class="flow" role="img" aria-label="Filebeat sends logs to Logstash, then Elasticsearch, then Kibana"><b>Filebeat</b><i></i><b>Logstash</b><i></i><b class="key">Elasticsearch</b><i></i><b>Kibana</b></div>
+      <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="Container logs and syslog go into Filebeat, then to Logstash on port 5044 and Elasticsearch on port 9200. Kibana shows them on port 5601">
+          <rect class="zone" x="128" y="20" width="431" height="196"/>
+          <text x="142" y="42">docker network "elk"</text>
+          <text x="0" y="74">container logs</text>
+          <path class="wire" d="M116 70H143V106H158M152 101l6 5l-6 5"/>
+          <path class="pulse" d="M116 70H143V106H158" pathLength="100" style="--at:0.0s"/>
+          <text x="0" y="146">syslog</text>
+          <path class="wire" d="M54 142H143V106H158"/>
+          <path class="pulse" d="M54 142H143V106H158" pathLength="100" style="--at:-1.3s"/>
+          <path class="wire" d="M214 106H262M256 101l6 5l-6 5"/>
+          <path class="pulse" d="M214 106H262" pathLength="100" style="--at:-0.7s"/>
+          <path class="wire" d="M318 106H370M364 101l6 5l-6 5"/>
+          <path class="pulse" d="M318 106H370" pathLength="100" style="--at:-1.5s"/>
+          <path class="wire" d="M426 106H478M472 101l6 5l-6 5"/>
+          <path class="pulse" d="M426 106H478" pathLength="100" style="--at:-2.3s"/>
+          <rect class="box" x="158" y="78" width="56" height="56"/><image href="../assets/logos/beats.svg" x="169" y="89" width="34" height="34"/><text x="186" y="157" class="name" text-anchor="middle">Filebeat</text><text x="186" y="177" text-anchor="middle">reads both</text>
+          <rect class="box" x="262" y="78" width="56" height="56"/><image href="../assets/logos/logstash.svg" x="273" y="89" width="34" height="34"/><text x="290" y="157" class="name" text-anchor="middle">Logstash</text><text x="290" y="177" text-anchor="middle">:5044</text>
+          <rect class="box key" x="370" y="78" width="56" height="56"/><image href="../assets/logos/elasticsearch.svg" x="381" y="89" width="34" height="34"/><text x="398" y="157" class="name" text-anchor="middle">Elasticsearch</text><text x="398" y="177" text-anchor="middle">:9200</text>
+          <rect class="box" x="478" y="78" width="56" height="56"/><image href="../assets/logos/kibana.svg" x="489" y="89" width="34" height="34"/><text x="506" y="157" class="name" text-anchor="middle">Kibana</text><text x="506" y="177" text-anchor="middle">:5601</text>
+        </svg>
       <details>
         <summary>Jump to a step</summary>
         <ol class="steps" aria-label="Steps">
@@ -94,7 +139,29 @@
       <p class="links"><a href="vault-pki/">Open the guide</a> <a href="https://github.com/jkapsalis/Vault_setup_automation">Source on GitHub</a></p>
     </div>
     <div class="board">
-      <div class="flow" role="img" aria-label="One script drives a Vault certificate authority that issues certificates"><b class="key">One script</b><i></i><b>Vault CA</b><i></i><b>Certificates</b></div>
+      <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="The script sends a certificate request to Vault, which runs in Docker. Vault signs it, and the script saves the certificate as .crt, chain and .pfx files">
+          <rect class="box key" x="1" y="52" width="186" height="78"/>
+          <image href="../assets/logos/powershell.svg" x="15" y="71" width="40" height="40"/>
+          <text x="68" y="87" class="name">One script</text>
+          <text x="68" y="108">PowerShell</text>
+          <rect class="zone" x="330" y="16" width="229" height="138"/>
+          <text x="344" y="38">Docker</text>
+          <rect class="box" x="344" y="63" width="56" height="56"/><image href="../assets/logos/vault.svg" x="355" y="74" width="34" height="34"/>
+          <text x="414" y="80" class="name">Vault CA</text>
+          <text x="414" y="100">localhost:8200</text>
+          <text x="414" y="120">PKI: pki/</text>
+          <path class="wire" d="M187 78H344M338 73l6 5l-6 5"/>
+          <path class="wire" d="M344 104H187M193 99l-6 5l6 5"/>
+          <text x="258" y="69" text-anchor="middle">CSR</text>
+          <text x="258" y="123" text-anchor="middle">signed</text>
+          <path class="pulse csr" d="M187 78H344" pathLength="100"/>
+          <path class="pulse signed" d="M344 104H187" pathLength="100"/>
+          <path class="wire" d="M94 130V198H150M144 193l6 5l-6 5"/>
+          <path class="pulse save" d="M94 130V198H150" pathLength="100"/>
+          <g class="file" style="--at:0.0s"><path d="M150.5 180.5h61l12 12v23h-73z"/><path d="M211.5 180.5v12h12"/><text x="164" y="203">.crt</text></g>
+          <g class="file" style="--at:0.12s"><path d="M236.5 180.5h111l12 12v23h-123z"/><path d="M347.5 180.5v12h12"/><text x="250" y="203">-chain.crt</text></g>
+          <g class="file" style="--at:0.24s"><path d="M372.5 180.5h61l12 12v23h-73z"/><path d="M433.5 180.5v12h12"/><text x="386" y="203">.pfx</text></g>
+        </svg>
       <details>
         <summary>Jump to a step</summary>
         <ol class="steps" aria-label="Steps">
@@ -117,7 +184,26 @@
       <p class="links"><a href="pacemaker/">Open the guide</a></p>
     </div>
     <div class="board">
-      <div class="flow" role="img" aria-label="A floating IP points to node1, active, or node2, standby"><b class="key">Floating IP</b><i class="stub"></i><span class="fan"><b>node1, active</b><b>node2, standby</b></span></div>
+      <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="A request goes to the floating IP 192.168.56.200 and node1 answers. When node1 goes down, the IP and nginx move to node2">
+          <text x="0" y="109" class="name">curl</text>
+          <text x="0" y="130">your request</text>
+          <path class="wire" d="M100 118H124"/>
+          <path class="pulse" d="M100 118H124" pathLength="100"/>
+          <rect class="box key" x="124" y="90" width="138" height="56"/>
+          <text x="193" y="113" class="ip" text-anchor="middle">192.168.56.200</text>
+          <text x="193" y="133" text-anchor="middle">floating IP</text>
+          <rect class="zone" x="304" y="1" width="255" height="234"/>
+          <text x="318" y="22">Pacemaker cluster</text>
+          <path class="wire to1" d="M262 118H284V70H318M312 65l6 5l-6 5"/>
+          <path class="wire to2" d="M262 118H284V184H318M312 179l6 5l-6 5"/>
+          <path class="pulse to1" d="M262 118H284V70H318" pathLength="100" style="--at:-1.3s"/>
+          <path class="pulse to2" d="M262 118H284V184H318" pathLength="100" style="--at:-1.3s"/>
+          <g class="node1"><rect class="box" x="318" y="34" width="228" height="72"/><text x="376" y="65" class="name">node1</text><text x="376" y="86">192.168.56.107</text><text x="533" y="65" class="ok on" text-anchor="end">active</text><text x="533" y="65" class="off" text-anchor="end">down</text></g>
+          <g class="node2"><rect class="box" x="318" y="148" width="228" height="72"/><text x="376" y="179" class="name">node2</text><text x="376" y="200">192.168.56.117</text><text x="533" y="179" class="ok on" text-anchor="end">active</text><text x="533" y="179" class="off" text-anchor="end">standby</text></g>
+          <path class="wire beat" d="M432 106V148"/>
+          <text x="444" y="131">UDP 5405</text>
+          <g class="nginx"><image href="../assets/logos/nginx.svg" x="332" y="54" width="32" height="32"/></g>
+        </svg>
       <details>
         <summary>Jump to a step</summary>
         <ol class="steps" aria-label="Steps">
@@ -141,7 +227,32 @@
       <p class="links"><a href="tsql/">Open the guide</a> <a href="https://github.com/jkapsalis/T-sql-project">Source on GitHub</a></p>
     </div>
     <div class="board">
-      <div class="flow" role="img" aria-label="A link table connects employees to attributes"><b>Employee</b><i></i><b class="key">EmployeeAttribute</b><i></i><b>Attribute</b></div>
+      <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="Task 1 uses a cursor and sets Weight to Thin row by row. Task 2 is set-based and sets Height to Short for all supervisors at once">
+          <text x="152" y="22">Employee</text>
+          <text x="238" y="22">Weight</text>
+          <text x="332" y="22">Height</text>
+          <rect class="row" x="140" y="34" width="272" height="28"/>
+          <path class="grid" d="M140.5 34.5H412.5V202.5H140.5ZM140.5 62.5H412.5M140.5 90.5H412.5M140.5 118.5H412.5M140.5 146.5H412.5M140.5 174.5H412.5M226.5 34.5V202.5M320.5 34.5V202.5"/>
+          <text x="152" y="53" class="who">Greg</text><g class="cell r1"><text x="238" y="53" class="old">Medium</text><text x="238" y="53" class="new update">Thin</text></g><g class="cell all"><text x="332" y="53" class="old">Tall</text><text x="332" y="53" class="new update">Short</text></g>
+          <text x="152" y="81" class="who">Oleg</text><text x="238" y="81">Thin</text><text x="332" y="81">Short</text>
+          <text x="152" y="109" class="who">Pete</text><g class="cell r3"><text x="238" y="109" class="old">—</text><text x="238" y="109" class="new insert">Thin</text></g><text x="332" y="109">Medium</text>
+          <text x="152" y="137" class="who">Paul</text><g class="cell r4"><text x="238" y="137" class="old">—</text><text x="238" y="137" class="new insert">Thin</text></g><text x="332" y="137">Short</text>
+          <text x="152" y="165" class="who">Aura</text><g class="cell r5"><text x="238" y="165" class="old">—</text><text x="238" y="165" class="new insert">Thin</text></g><text x="332" y="165">—</text>
+          <text x="152" y="193" class="who">Phil</text><g class="cell r6"><text x="238" y="193" class="old">Heavy</text><text x="238" y="193" class="new update">Thin</text></g><text x="332" y="193">—</text>
+          <text x="0" y="46" class="name">Task 1</text>
+          <text x="0" y="67">a cursor, row</text>
+          <text x="0" y="84">by row</text>
+          <path class="cursor" d="M112 48H138M132 43l6 5l-6 5"/>
+          <path class="wire" d="M452 62H434V48H414M420 43l-6 5l6 5"/>
+          <path class="wire" d="M452 62H434V76H414M420 71l-6 5l6 5"/>
+          <path class="pulse all" d="M452 62H434V48H414" pathLength="100"/>
+          <path class="pulse all" d="M452 62H434V76H414" pathLength="100"/>
+          <text x="460" y="58" class="name">Task 2</text>
+          <text x="460" y="79">set-based,</text>
+          <text x="460" y="96">all at once</text>
+          <text x="140" y="226" class="update">changed</text>
+          <text x="210" y="226" class="insert">new</text>
+        </svg>
       <details>
         <summary>Jump to a step</summary>
         <ol class="steps" aria-label="Steps">

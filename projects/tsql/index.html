@@ -56,30 +56,33 @@
   </nav>
 
   <article>
-  <div class="topology">
-    <div class="topology-title">Data model</div>
-    <div class="topo-row">
-      <div class="node">
-        <div class="node-label">Table</div>
-        <div class="node-main">Employee</div>
-        <div class="node-sub">EMP_Supervisor → EMP_ID</div>
-      </div>
-      <div class="arrow both" aria-hidden="true"></div>
-      <div class="node key">
-        <div class="node-label">Link table</div>
-        <div class="node-main">EmployeeAttribute</div>
-        <div class="node-sub">PK (employee, attribute)</div>
-      </div>
-      <div class="arrow both" aria-hidden="true"></div>
-      <div class="node">
-        <div class="node-label">Table</div>
-        <div class="node-main">Attribute</div>
-        <div class="node-sub">name + value</div>
-      </div>
-    </div>
-    <div class="port-note">
-      Many-to-many: one employee has many attributes · Employee references itself for the <span>supervisor</span>
-    </div>
+  <div class="board">
+    <svg class="graph" viewBox="0 0 560 236" role="img" aria-label="Task 1 uses a cursor and sets Weight to Thin row by row. Task 2 is set-based and sets Height to Short for all supervisors at once">
+      <text x="152" y="22">Employee</text>
+      <text x="238" y="22">Weight</text>
+      <text x="332" y="22">Height</text>
+      <rect class="row" x="140" y="34" width="272" height="28"/>
+      <path class="grid" d="M140.5 34.5H412.5V202.5H140.5ZM140.5 62.5H412.5M140.5 90.5H412.5M140.5 118.5H412.5M140.5 146.5H412.5M140.5 174.5H412.5M226.5 34.5V202.5M320.5 34.5V202.5"/>
+      <text x="152" y="53" class="who">Greg</text><g class="cell r1"><text x="238" y="53" class="old">Medium</text><text x="238" y="53" class="new update">Thin</text></g><g class="cell all"><text x="332" y="53" class="old">Tall</text><text x="332" y="53" class="new update">Short</text></g>
+      <text x="152" y="81" class="who">Oleg</text><text x="238" y="81">Thin</text><text x="332" y="81">Short</text>
+      <text x="152" y="109" class="who">Pete</text><g class="cell r3"><text x="238" y="109" class="old">—</text><text x="238" y="109" class="new insert">Thin</text></g><text x="332" y="109">Medium</text>
+      <text x="152" y="137" class="who">Paul</text><g class="cell r4"><text x="238" y="137" class="old">—</text><text x="238" y="137" class="new insert">Thin</text></g><text x="332" y="137">Short</text>
+      <text x="152" y="165" class="who">Aura</text><g class="cell r5"><text x="238" y="165" class="old">—</text><text x="238" y="165" class="new insert">Thin</text></g><text x="332" y="165">—</text>
+      <text x="152" y="193" class="who">Phil</text><g class="cell r6"><text x="238" y="193" class="old">Heavy</text><text x="238" y="193" class="new update">Thin</text></g><text x="332" y="193">—</text>
+      <text x="0" y="46" class="name">Task 1</text>
+      <text x="0" y="67">a cursor, row</text>
+      <text x="0" y="84">by row</text>
+      <path class="cursor" d="M112 48H138M132 43l6 5l-6 5"/>
+      <path class="wire" d="M452 62H434V48H414M420 43l-6 5l6 5"/>
+      <path class="wire" d="M452 62H434V76H414M420 71l-6 5l6 5"/>
+      <path class="pulse all" d="M452 62H434V48H414" pathLength="100"/>
+      <path class="pulse all" d="M452 62H434V76H414" pathLength="100"/>
+      <text x="460" y="58" class="name">Task 2</text>
+      <text x="460" y="79">set-based,</text>
+      <text x="460" y="96">all at once</text>
+      <text x="140" y="226" class="update">changed</text>
+      <text x="210" y="226" class="insert">new</text>
+    </svg>
   </div>
 
   <div class="card">
