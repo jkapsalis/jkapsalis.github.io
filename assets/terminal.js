@@ -1,4 +1,5 @@
 // The terminal on the main screen: visitors can type once the intro is over, or sooner by clicking it or just typing.
+// They can also drag it to another place on the screen.
 // Nothing runs for real. The answers are written here, and what people type is only ever shown as plain text.
 (() => {
   const term = document.querySelector('.terminal');
@@ -197,7 +198,43 @@
       input.value = history[at] ?? '';
     }
   });
-  term.addEventListener('click', () => { if (!String(getSelection())) start(true); });
+  // Drag the terminal with the mouse to move it anywhere on the main screen. Opening the page again puts it back
+  let x = 0;
+  let y = 0;
+  let held = null; // where on the terminal the mouse holds it
+  let moved = false; // since the mouse button went down
+  function place(left, top) {
+    const box = term.getBoundingClientRect();
+    const room = term.closest('.hero').getBoundingClientRect();
+    const zoom = getComputedStyle(term).getPropertyValue('--far');
+    x += (Math.max(room.left, Math.min(left, room.right - box.width)) - box.left) / zoom;
+    y += (Math.max(room.top, Math.min(top, room.bottom - box.height)) - box.top) / zoom;
+    term.style.translate = `${x}px ${y}px`;
+  }
+  term.addEventListener('pointerdown', e => {
+    moved = false;
+    const scrollbar = e.target === screen && e.offsetX >= screen.clientWidth;
+    if (e.button || e.pointerType === 'touch' || e.target === input || scrollbar) return;
+    const box = term.getBoundingClientRect();
+    held = { left: e.clientX - box.left, top: e.clientY - box.top, x: e.clientX, y: e.clientY };
+  });
+  addEventListener('pointermove', e => {
+    if (!held) return;
+    if (!moved) {
+      if (Math.hypot(e.clientX - held.x, e.clientY - held.y) < 5) return; // still a click
+      moved = true;
+      term.setPointerCapture(e.pointerId);
+      term.classList.add('moving');
+    }
+    place(e.clientX - held.left, e.clientY - held.top);
+  });
+  for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => { held = null; term.classList.remove('moving'); });
+  addEventListener('resize', () => {
+    if (!x && !y) return;
+    const box = term.getBoundingClientRect();
+    place(box.left, box.top);
+  });
+  term.addEventListener('click', () => { if (!moved) start(true); });
   addEventListener('keydown', e => {
     if (document.activeElement === document.body && e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) start(true);
   });

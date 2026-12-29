@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Labs — Ioannis Kapsalis</title>
+<title>Labs | Ioannis Kapsalis</title>
 <meta name="description" content="Infrastructure lab guides with every step: SaltStack, ELK Stack on Docker, HashiCorp Vault PKI, Pacemaker and T-SQL.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jkapsalis.github.io/projects/">
-<meta property="og:title" content="Labs — Ioannis Kapsalis">
+<meta property="og:title" content="Labs | Ioannis Kapsalis">
 <meta property="og:description" content="Infrastructure lab guides with every step: SaltStack, ELK Stack on Docker, HashiCorp Vault PKI, Pacemaker and T-SQL.">
 <meta property="og:image" content="https://jkapsalis.github.io/assets/preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
 
 <header class="page-header"><div class="wrap">
   <h1>Projects / Labs</h1>
-  <p class="lead">Each lab is a full walkthrough: topology, commands, configuration and troubleshooting. Open one from the start, or jump straight to a step.</p>
+  <p class="lead">Each of these is a lab I built and wrote up in full, with the topology, the commands, the configuration and the troubleshooting. Read one from the start or jump to the step you need.</p>
 </div></header>
 
 <main id="main" class="wrap">
@@ -42,7 +42,7 @@
     <div>
       <div class="logos" aria-hidden="true"><img src="../assets/logos/salt.svg" alt="" title="Salt"><img src="../assets/logos/oracle.svg" alt="" title="Oracle Linux"></div>
       <h2><a href="saltstack/">SaltStack master &amp; minions</a></h2>
-      <p>Install a Salt master on Oracle Linux, connect minion VMs, accept their keys and run remote commands from one place. Groundwork for central package and update policies.</p>
+      <p>You install a Salt master on Oracle Linux, connect the minion VMs and accept their keys. After that you can run commands on them from one place. It is the groundwork for managing packages and updates centrally.</p>
       <p class="stack">SaltStack, Oracle Linux 9.5, firewalld, dnf</p>
       <p class="links"><a href="saltstack/">Open the guide</a> <a href="https://github.com/jkapsalis/saltstack_learning">Source on GitHub</a></p>
     </div>
@@ -64,7 +64,7 @@
     <div>
       <div class="logos" aria-hidden="true"><img src="../assets/logos/elasticsearch.svg" alt="" title="Elasticsearch"><img src="../assets/logos/logstash.svg" alt="" title="Logstash"><img src="../assets/logos/kibana.svg" alt="" title="Kibana"><img src="../assets/logos/beats.svg" alt="" title="Filebeat"><img src="../assets/logos/docker.svg" alt="" title="Docker"></div>
       <h2><a href="elk-stack/">ELK Stack + Filebeat on Docker</a></h2>
-      <p>A single-command Elasticsearch, Logstash, Kibana and Filebeat lab. Filebeat ships Docker container logs and host syslog through a Logstash pipeline into Elasticsearch.</p>
+      <p>Elasticsearch, Logstash, Kibana and Filebeat in one Docker Compose lab. Filebeat picks up the container logs and the host syslog, and sends them through Logstash into Elasticsearch.</p>
       <p class="stack">Elasticsearch 8.13, Logstash, Kibana, Filebeat, Docker Compose</p>
       <p class="links"><a href="elk-stack/">Open the guide</a> <a href="https://github.com/jkapsalis/ELK-stack-setup-docker">Source on GitHub</a></p>
     </div>
@@ -89,7 +89,7 @@
     <div>
       <div class="logos" aria-hidden="true"><img src="../assets/logos/vault.svg" alt="" title="HashiCorp Vault"><img src="../assets/logos/powershell.svg" alt="" title="PowerShell"><img src="../assets/logos/openssl.svg" alt="" title="OpenSSL" class="word"><img src="../assets/logos/docker.svg" alt="" title="Docker"></div>
       <h2><a href="vault-pki/">Vault PKI Interface Manager</a></h2>
-      <p>One PowerShell script runs a local certificate authority on HashiCorp Vault. It starts Vault in Docker, builds the CA, and issues, revokes and exports certificates from a menu.</p>
+      <p>A single PowerShell script runs a local certificate authority on HashiCorp Vault. It starts Vault in Docker and builds the CA, then opens a menu where you issue, revoke and export certificates.</p>
       <p class="stack">HashiCorp Vault, PowerShell, OpenSSL, Docker</p>
       <p class="links"><a href="vault-pki/">Open the guide</a> <a href="https://github.com/jkapsalis/Vault_setup_automation">Source on GitHub</a></p>
     </div>
@@ -112,7 +112,7 @@
     <div>
       <div class="logos" aria-hidden="true"><img src="../assets/logos/clusterlabs.svg" alt="" title="Pacemaker"><img src="../assets/logos/nginx.svg" alt="" title="nginx"><img src="../assets/logos/oracle.svg" alt="" title="Oracle Linux"></div>
       <h2><a href="pacemaker/">Pacemaker HA web cluster</a></h2>
-      <p>Two Oracle Linux nodes share a floating IP. Pacemaker runs nginx on the active node and moves it to the standby when that node fails. Includes the problems I hit and their fixes.</p>
+      <p>Two Oracle Linux nodes share one floating IP. nginx runs on the active node, and if that node fails Pacemaker moves it to the standby. I also wrote down the problems I hit and how I fixed them.</p>
       <p class="stack">Pacemaker, Corosync, pcs, nginx, Oracle Linux 9</p>
       <p class="links"><a href="pacemaker/">Open the guide</a></p>
     </div>
@@ -136,7 +136,7 @@
     <div>
       <div class="logos" aria-hidden="true"><img src="../assets/logos/sql-server.svg" alt="" title="SQL Server"></div>
       <h2><a href="tsql/">T-SQL attribute updates</a></h2>
-      <p>Two SQL Server tasks on an employee-attribute model, one with a cursor and one set-based, with before and after tables that show exactly what changed.</p>
+      <p>Two SQL Server tasks that update employee attributes. I did the first with a cursor and the second set-based, and the before and after tables show what each script changed.</p>
       <p class="stack">T-SQL, SQL Server, SSMS</p>
       <p class="links"><a href="tsql/">Open the guide</a> <a href="https://github.com/jkapsalis/T-sql-project">Source on GitHub</a></p>
     </div>
@@ -146,8 +146,8 @@
         <summary>Jump to a step</summary>
         <ol class="steps" aria-label="Steps">
           <li><a href="tsql/#step-0"><span class="num">0</span><span>Starting data</span></a></li>
-          <li><a href="tsql/#step-1"><span class="num">1</span><span>Task 1 — Weight = Thin for everyone</span></a></li>
-          <li><a href="tsql/#step-2"><span class="num">2</span><span>Task 2 — Height = Short for supervisors</span></a></li>
+          <li><a href="tsql/#step-1"><span class="num">1</span><span>Task 1: Weight = Thin for everyone</span></a></li>
+          <li><a href="tsql/#step-2"><span class="num">2</span><span>Task 2: Height = Short for supervisors</span></a></li>
           <li><a href="tsql/#final-state"><span class="num"></span><span>Final state</span></a></li>
           <li><a href="tsql/#cursor-vs-set-based"><span class="num"></span><span>Cursor vs set-based</span></a></li>
         </ol>
@@ -158,9 +158,9 @@
   <section class="section split">
   <h2>More labs on GitHub</h2>
   <ul class="rows">
-    <li><h3><a href="https://github.com/jkapsalis/free-ipa-centralized-auth-system">FreeIPA centralized authentication</a></h3><p class="plain">One login for every Linux host: a central user directory, Kerberos single sign-on, sudo rules and host-based access control.</p></li>
+    <li><h3><a href="https://github.com/jkapsalis/free-ipa-centralized-auth-system">FreeIPA centralized authentication</a></h3><p class="plain">One login for every Linux host. FreeIPA keeps the users in one central directory and handles Kerberos single sign-on, sudo rules and host-based access control.</p></li>
     <li><h3><a href="https://github.com/jkapsalis/Sftp_jailed_user">SFTP chroot jail</a></h3><p class="plain">An SFTP user locked inside their own directory on Oracle Linux, with SSH login disabled.</p></li>
-    <li><h3><a href="https://github.com/jkapsalis/Linux_virtual_manager_starting_point">LVM storage</a></h3><p class="plain">Raw disks turned into logical volumes, then formatted, mounted, extended and removed.</p></li>
+    <li><h3><a href="https://github.com/jkapsalis/Linux_virtual_manager_starting_point">LVM storage</a></h3><p class="plain">I turn raw disks into logical volumes, then format, mount, extend and remove them.</p></li>
   </ul>
   </section>
 </main>
