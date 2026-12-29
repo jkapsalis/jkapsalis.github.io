@@ -1,21 +1,22 @@
 # jkapsalis.github.io
 
-Personal site of Ioannis Kapsalis: home, about, and step-by-step infrastructure lab guides.
+Personal site of Ioannis Kapsalis: main screen, about, experience, and step-by-step infrastructure lab guides.
 
 Live at <https://jkapsalis.github.io/>
 
 ## Structure
 
 ```
-index.html                  Home
-about/                      About me
-projects/                   Project list
+index.html                  Main screen: photo and links on the left; BJJ videos and terminal on the right
+about/                      About me: skills, education, contact
+experience/                 Work experience
+projects/                   All labs with their steps
 projects/saltstack/         SaltStack master & minions
 projects/elk-stack/         ELK Stack + Filebeat on Docker
 projects/vault-pki/         Vault PKI Interface Manager (+ the script)
 projects/pacemaker/         Pacemaker HA web cluster
 projects/tsql/              T-SQL attribute updates
-assets/                     Shared CSS
+assets/                     Shared CSS, fonts, the photo and the BJJ dot videos
 ```
 
 Plain HTML and CSS, no build step. Preview locally:

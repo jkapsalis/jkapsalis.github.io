@@ -6,53 +6,65 @@
 <title>Vault PKI Interface Manager — Ioannis Kapsalis</title>
 <meta name="description" content="One PowerShell script that runs a local certificate authority on HashiCorp Vault: start-up, PKI setup and the full certificate lifecycle.">
 <link rel="stylesheet" href="../../assets/style.css">
-<link rel="stylesheet" href="../../assets/nav.css">
 </head>
 <body>
 
-<nav class="site-nav">
-  <div class="site-nav-inner">
-    <a class="site-brand" href="../../">jkapsalis<span>.github.io</span></a>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="site-brand" href="../../">Ioannis Kapsalis</a>
     <ul class="site-links">
-      <li><a href="../../">Home</a></li>
-      <li><a href="../../about/">About</a></li>
-      <li><a href="../" aria-current="page">Projects</a></li>
+      <li><a href="../../about/">About me</a></li>
+      <li><a href="../../projects/" aria-current="page">Projects / Labs</a></li>
+      <li><a href="../../experience/">Experience</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="page-header">
-  <div class="badge">Project · HashiCorp Vault PKI</div>
+<header class="page-header"><div class="wrap">
   <h1>Vault PKI<br><span>Interface Manager</span></h1>
   <p class="lead">
     One PowerShell script that runs a local certificate authority on HashiCorp Vault.
     You start it, answer a few prompts, and the script does the rest.
   </p>
   <div class="actions">
-    <a class="btn primary" href="Vault-PKI-Interface-Manager.ps1" download>Download the script ↓</a>
-    <a class="btn" href="https://github.com/jkapsalis/Vault_setup_automation">Source on GitHub ↗</a>
+    <a class="btn primary" href="Vault-PKI-Interface-Manager.ps1" download>Download the script</a>
+    <a class="btn" href="https://github.com/jkapsalis/Vault_setup_automation">Source on GitHub</a>
   </div>
-</header>
+</div></header>
 
-<main>
+<main id="main" class="wrap guide">
+  <nav class="toc" aria-label="Steps in this lab">
+    <p>In this lab</p>
+    <ol class="steps">
+      <li><a href="#introduction"><span class="num"></span><span>Introduction</span></a></li>
+      <li><a href="#step-1"><span class="num">1</span><span>Download and run</span></a></li>
+      <li><a href="#step-2"><span class="num">2</span><span>What the script does on start-up</span></a></li>
+      <li><a href="#step-3"><span class="num">3</span><span>The menu</span></a></li>
+      <li><a href="#step-4"><span class="num">4</span><span>A typical session</span></a></li>
+      <li><a href="#under-the-hood"><span class="num"></span><span>Under the hood</span></a></li>
+      <li><a href="#quick-troubleshooting"><span class="num"></span><span>Quick troubleshooting</span></a></li>
+    </ol>
+  </nav>
 
-  <!-- TOPOLOGY -->
+  <article>
   <div class="topology">
     <div class="topology-title">What the script drives</div>
     <div class="topo-row">
-      <div class="node amber">
+      <div class="node key">
         <div class="node-label">You run</div>
         <div class="node-main">Vault-PKI-…ps1</div>
         <div class="node-sub">menu + OpenSSL</div>
       </div>
-      <div class="arrow side">→</div>
-      <div class="node blue">
+      <div class="arrow right" aria-hidden="true"></div>
+      <div class="node">
         <div class="node-label">It starts</div>
         <div class="node-main">Vault · pki/</div>
         <div class="node-sub">Docker, dev mode</div>
       </div>
-      <div class="arrow side">→</div>
-      <div class="node cyan">
+      <div class="arrow right" aria-hidden="true"></div>
+      <div class="node">
         <div class="node-label">You get</div>
         <div class="node-main">.crt · .pfx</div>
         <div class="node-sub">+ trusted root CA</div>
@@ -63,9 +75,8 @@
     </div>
   </div>
 
-  <!-- INTRO -->
-  <div class="card intro">
-    <div class="card-head">Introduction — One script does the work</div>
+  <div class="card">
+    <h2 id="introduction">Introduction — One script does the work</h2>
     <div class="card-body">
       <p>
         Internal services in a development environment still need TLS certificates, and a public CA
@@ -86,14 +97,10 @@
     </div>
   </div>
 
-  <!-- STEP 1 -->
-  <div class="section-header">
-    <div class="step-num cyan">1</div>
-    <h2>Download and run</h2>
-  </div>
+  <h2 id="step-1"><span class="num">1</span><span>Download and run</span></h2>
 
   <div class="card">
-    <div class="card-head">1a — Requirements <span class="tag tag-amber">Windows host</span></div>
+    <h3 id="1a">1a — Requirements <span class="tag">Windows host</span></h3>
     <div class="card-body">
       <div class="table-wrap">
         <table>
@@ -109,7 +116,7 @@
   </div>
 
   <div class="card">
-    <div class="card-head">1b — Run it <span class="tag tag-amber">PowerShell</span></div>
+    <h3 id="1b">1b — Run it <span class="tag">PowerShell</span></h3>
     <div class="card-body">
       <pre><span class="comment"># Files downloaded from the internet are blocked by default. Unblock it once:</span>
 <span class="cmd">Unblock-File .\Vault-PKI-Interface-Manager.ps1</span>
@@ -117,20 +124,16 @@
 <span class="comment"># Start the manager</span>
 <span class="cmd">.\Vault-PKI-Interface-Manager.ps1</span></pre>
       <div class="callout info">
-        <div class="callout-icon">ℹ</div>
+        <div class="callout-icon" aria-hidden="true"></div>
         <div>If your execution policy still refuses it, run it for this session only: <code>powershell -ExecutionPolicy Bypass -File .\Vault-PKI-Interface-Manager.ps1</code></div>
       </div>
     </div>
   </div>
 
-  <!-- STEP 2 -->
-  <div class="section-header">
-    <div class="step-num">2</div>
-    <h2>What the script does on start-up</h2>
-  </div>
+  <h2 id="step-2"><span class="num">2</span><span>What the script does on start-up</span></h2>
 
   <div class="card">
-    <div class="card-head">2a — Seven automatic steps <span class="tag tag-blue">Initialize-Application</span></div>
+    <h3 id="2a">2a — Seven automatic steps <span class="tag">Initialize-Application</span></h3>
     <div class="card-body">
       <p>Each step is skipped when it is already done, so running the script again is safe.</p>
       <div class="table-wrap">
@@ -159,7 +162,7 @@
   </div>
 
   <div class="card">
-    <div class="card-head">2b — First-run settings <span class="tag tag-amber">vault-ca.config.json</span></div>
+    <h3 id="2b">2b — First-run settings <span class="tag">vault-ca.config.json</span></h3>
     <div class="card-body">
       <p>Press Enter at each prompt to accept the default. The answers are saved, so you are only asked once:</p>
       <pre>{
@@ -173,20 +176,16 @@
   <span class="kw">"RoleMaxTtl"</span>: <span class="val">"720h"</span>        <span class="comment">// leaf certificates: 30 days</span>
 }</pre>
       <div class="callout tip">
-        <div class="callout-icon">💡</div>
+        <div class="callout-icon" aria-hidden="true"></div>
         <div>The role only signs names inside <code>RoleDomain</code> and its subdomains, for example <code>api.apps.dev.example.com</code>.</div>
       </div>
     </div>
   </div>
 
-  <!-- STEP 3 -->
-  <div class="section-header">
-    <div class="step-num">3</div>
-    <h2>The menu</h2>
-  </div>
+  <h2 id="step-3"><span class="num">3</span><span>The menu</span></h2>
 
   <div class="card">
-    <div class="card-head">3a — Every certificate task is one key <span class="tag tag-amber">Show-Menu</span></div>
+    <h3 id="3a">3a — Every certificate task is one key <span class="tag">Show-Menu</span></h3>
     <div class="card-body">
       <pre><span class="val">============================================================
                 VAULT PKI INTERFACE MANAGER
@@ -234,14 +233,10 @@
     </div>
   </div>
 
-  <!-- STEP 4 -->
-  <div class="section-header">
-    <div class="step-num cyan">4</div>
-    <h2>A typical session</h2>
-  </div>
+  <h2 id="step-4"><span class="num">4</span><span>A typical session</span></h2>
 
   <div class="card">
-    <div class="card-head">4a — Issue and trust a certificate in four keys</div>
+    <h3 id="4a">4a — Issue and trust a certificate in four keys</h3>
     <div class="card-body">
       <pre><span class="kw">[1]</span> Enter Common Name: <span class="val">api.apps.dev.example.com</span>
     <span class="ok">[OK]   CSR generated:</span>
@@ -253,21 +248,17 @@
 <span class="kw">[P]</span> Export certificate + key to PFX   <span class="comment"># for IIS or Windows services</span>
 <span class="kw">[T]</span> Install root CA into Windows trust store   <span class="comment"># run as admin</span></pre>
       <div class="callout tip">
-        <div class="callout-icon">✓</div>
+        <div class="callout-icon" aria-hidden="true"></div>
         <div>After <strong>[T]</strong>, browsers on this machine trust every certificate the lab CA signs.</div>
       </div>
       <div class="callout warn">
-        <div class="callout-icon">⚠</div>
+        <div class="callout-icon" aria-hidden="true"></div>
         <div>Vault runs in <strong>dev mode</strong>: unsealed, in-memory storage, root token in the logs. It is a lab tool. Remove the lab root CA from the trust store when you are done.</div>
       </div>
     </div>
   </div>
 
-  <!-- UNDER THE HOOD -->
-  <div class="section-header">
-    <div class="step-num amber">⚙</div>
-    <h2>Under the hood</h2>
-  </div>
+  <h2 id="under-the-hood"><span>Under the hood</span></h2>
 
   <details>
     <summary>The Vault API calls the script makes for you</summary>
@@ -290,34 +281,41 @@
     </div>
   </details>
 
-  <!-- TROUBLESHOOTING -->
-  <div class="section-header">
-    <div class="step-num" style="background:var(--red)">!</div>
-    <h2>Quick troubleshooting</h2>
-  </div>
+  <h2 id="quick-troubleshooting"><span>Quick troubleshooting</span></h2>
 
   <div class="card">
-    <div class="card-head">Common issues &amp; fixes</div>
+    <h3 id="common-issues-fixes">Common issues &amp; fixes</h3>
     <div class="card-body">
-      <p><strong style="color:var(--amber)">"The following required tools are missing":</strong></p>
+      <p><strong>"The following required tools are missing":</strong></p>
       <pre><span class="comment"># Install the listed tool, make sure it is on PATH, then run the script again</span>
 <span class="cmd">docker --version</span>
 <span class="cmd">openssl version</span></pre>
 
-      <p><strong style="color:var(--amber)">"common name ... not allowed by this role":</strong></p>
+      <p><strong>"common name ... not allowed by this role":</strong></p>
       <pre><span class="comment"># The name must be inside RoleDomain. Check the settings with menu key [C],
 # or delete vault-ca.config.json to answer the first-run prompts again.</span></pre>
 
-      <p><strong style="color:var(--amber)">Browser says the certificate is not trusted:</strong></p>
+      <p><strong>Browser says the certificate is not trusted:</strong></p>
       <pre><span class="comment"># The root CA is not trusted yet. Use menu key [T] from an admin PowerShell.</span></pre>
     </div>
   </div>
 
+    <div class="next">
+      <a href="../pacemaker/">Next lab: Pacemaker HA web cluster</a>
+      <a href="../">All labs</a>
+    </div>
+  </article>
 </main>
 
-<footer>
-  <div>Vault PKI Interface Manager · <a href="../">← All projects</a></div>
-  <div><a href="https://github.com/jkapsalis/Vault_setup_automation">Source on GitHub ↗</a></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 Ioannis Kapsalis</div>
+    <ul>
+      <li><a href="mailto:kaps.j.8@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/ioannis-kapsalis-6bba95232/">LinkedIn</a></li>
+      <li><a href="https://github.com/jkapsalis">GitHub</a></li>
+    </ul>
+  </div>
 </footer>
 
 </body>

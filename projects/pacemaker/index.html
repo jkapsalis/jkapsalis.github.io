@@ -6,54 +6,67 @@
 <title>Pacemaker HA Web Cluster — Ioannis Kapsalis</title>
 <meta name="description" content="Step-by-step guide: a two-node Pacemaker and Corosync cluster on Oracle Linux 9 serving nginx behind a floating IP.">
 <link rel="stylesheet" href="../../assets/style.css">
-<link rel="stylesheet" href="../../assets/nav.css">
 </head>
 <body>
 
-<nav class="site-nav">
-  <div class="site-nav-inner">
-    <a class="site-brand" href="../../">jkapsalis<span>.github.io</span></a>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="site-brand" href="../../">Ioannis Kapsalis</a>
     <ul class="site-links">
-      <li><a href="../../">Home</a></li>
-      <li><a href="../../about/">About</a></li>
-      <li><a href="../" aria-current="page">Projects</a></li>
+      <li><a href="../../about/">About me</a></li>
+      <li><a href="../../projects/" aria-current="page">Projects / Labs</a></li>
+      <li><a href="../../experience/">Experience</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="page-header">
-  <div class="badge">Project · High Availability</div>
+<header class="page-header"><div class="wrap">
   <h1>Two-Node Web Cluster<br>with <span>Pacemaker</span></h1>
   <div class="meta">
-    OS: <span>Oracle Linux 9</span>
-    Stack: <span>Pacemaker 2.1 · Corosync · pcs</span>
-    VIP: <span>192.168.56.200</span>
+    <div>OS: <span>Oracle Linux 9</span></div>
+    <div>Stack: <span>Pacemaker 2.1 · Corosync · pcs</span></div>
+    <div>VIP: <span>192.168.56.200</span></div>
   </div>
-</header>
+</div></header>
 
-<main>
+<main id="main" class="wrap guide">
+  <nav class="toc" aria-label="Steps in this lab">
+    <p>In this lab</p>
+    <ol class="steps">
+      <li><a href="#introduction"><span class="num"></span><span>Introduction</span></a></li>
+      <li><a href="#step-0"><span class="num">0</span><span>Name resolution</span></a></li>
+      <li><a href="#step-1"><span class="num">1</span><span>Install the cluster stack</span></a></li>
+      <li><a href="#step-2"><span class="num">2</span><span>Create the cluster</span></a></li>
+      <li><a href="#step-3"><span class="num">3</span><span>Prepare nginx</span></a></li>
+      <li><a href="#step-4"><span class="num">4</span><span>Create the cluster resources</span></a></li>
+      <li><a href="#step-5"><span class="num">5</span><span>Test failover</span></a></li>
+      <li><a href="#problems-i-hit-and-how-i"><span class="num"></span><span>Problems I hit and how I fixed them</span></a></li>
+    </ol>
+  </nav>
 
-  <!-- TOPOLOGY -->
+  <article>
   <div class="topology">
     <div class="topology-title">Lab topology</div>
     <div class="topo-row">
-      <div class="node cyan">
+      <div class="node key">
         <div class="node-label">Floating IP</div>
         <div class="node-main">192.168.56.200</div>
         <div class="node-sub">follows the active node</div>
       </div>
     </div>
-    <div class="topo-row" style="margin:0.5rem 0">
-      <div class="arrow">↕</div>
+    <div class="topo-row">
+      <div class="arrow vert" aria-hidden="true"></div>
     </div>
     <div class="topo-row">
-      <div class="node blue">
+      <div class="node">
         <div class="node-label">node1 · active</div>
         <div class="node-main">192.168.56.107</div>
         <div class="node-sub">VIP + nginx</div>
       </div>
-      <div class="arrow side">⇄</div>
-      <div class="node blue">
+      <div class="arrow both" aria-hidden="true"></div>
+      <div class="node">
         <div class="node-label">node2 · standby</div>
         <div class="node-main">192.168.56.117</div>
         <div class="node-sub">takes over on failure</div>
@@ -64,9 +77,8 @@
     </div>
   </div>
 
-  <!-- INTRO -->
-  <div class="card intro">
-    <div class="card-head">Introduction — What and why</div>
+  <div class="card">
+    <h2 id="introduction">Introduction — What and why</h2>
     <div class="card-body">
       <p>
         <strong>Corosync</strong> keeps the cluster nodes in contact and decides who is a member.
@@ -83,34 +95,26 @@
     </div>
   </div>
 
-  <!-- STEP 0 -->
-  <div class="section-header">
-    <div class="step-num cyan">0</div>
-    <h2>Name resolution</h2>
-  </div>
+  <h2 id="step-0"><span class="num">0</span><span>Name resolution</span></h2>
 
   <div class="card">
-    <div class="card-head">0a — /etc/hosts <span class="tag tag-amber">Both nodes</span></div>
+    <h3 id="0a">0a — /etc/hosts <span class="tag">Both nodes</span></h3>
     <div class="card-body">
       <p>Each VirtualBox VM has two adapters: NAT (<code>enp0s3</code>, always <code>10.0.2.15</code>) and host-only (<code>enp0s8</code>, <code>192.168.56.x</code>). The cluster must only use the host-only addresses:</p>
       <pre><span class="file">/etc/hosts</span>
 <span class="val">192.168.56.107</span> node1
 <span class="val">192.168.56.117</span> node2</pre>
       <div class="callout warn">
-        <div class="callout-icon">⚠</div>
+        <div class="callout-icon" aria-hidden="true"></div>
         <div>Never map a node name to <code>10.0.2.15</code>. Every VM has that same NAT address, so Corosync on each node ends up talking to itself. See problem 2 below.</div>
       </div>
     </div>
   </div>
 
-  <!-- STEP 1 -->
-  <div class="section-header">
-    <div class="step-num">1</div>
-    <h2>Install the cluster stack</h2>
-  </div>
+  <h2 id="step-1"><span class="num">1</span><span>Install the cluster stack</span></h2>
 
   <div class="card">
-    <div class="card-head">1a — Packages, pcsd and firewall <span class="tag tag-amber">Both nodes</span></div>
+    <h3 id="1a">1a — Packages, pcsd and firewall <span class="tag">Both nodes</span></h3>
     <div class="card-body">
       <pre><span class="cmd">dnf install -y pacemaker corosync pcs fence-agents-all resource-agents</span>
 
@@ -126,14 +130,10 @@
     </div>
   </div>
 
-  <!-- STEP 2 -->
-  <div class="section-header">
-    <div class="step-num">2</div>
-    <h2>Create the cluster</h2>
-  </div>
+  <h2 id="step-2"><span class="num">2</span><span>Create the cluster</span></h2>
 
   <div class="card">
-    <div class="card-head">2a — Authenticate and set up <span class="tag tag-blue">node1</span></div>
+    <h3 id="2a">2a — Authenticate and set up <span class="tag">node1</span></h3>
     <div class="card-body">
       <pre><span class="cmd">pcs host auth node1 node2 -u hacluster</span>
 <span class="ok">node1: Authorized
@@ -150,7 +150,7 @@ Cluster has been successfully set up.</span>
   </div>
 
   <div class="card">
-    <div class="card-head">2b — Final corosync.conf <span class="tag tag-amber">Both nodes</span></div>
+    <h3 id="2b">2b — Final corosync.conf <span class="tag">Both nodes</span></h3>
     <div class="card-body">
       <p><code>pcs</code> writes <code>ring0_addr: node1</code> by default. I changed it to the host-only IPs so Corosync can never pick the NAT address:</p>
       <pre><span class="kw">totem</span> {
@@ -176,25 +176,21 @@ Cluster has been successfully set up.</span>
   </div>
 
   <div class="card">
-    <div class="card-head">2c — Lab properties <span class="tag tag-blue">node1</span></div>
+    <h3 id="2c">2c — Lab properties <span class="tag">node1</span></h3>
     <div class="card-body">
       <pre><span class="cmd">pcs property set stonith-enabled=false</span>
 <span class="cmd">pcs property set no-quorum-policy=ignore</span></pre>
       <div class="callout warn">
-        <div class="callout-icon">⚠</div>
+        <div class="callout-icon" aria-hidden="true"></div>
         <div><strong>Lab only.</strong> STONITH (fencing) powers off a node that stops responding, so two nodes never run the same service at once. Without a fence device Pacemaker refuses to start resources, so this lab turns it off. A production cluster needs fencing.</div>
       </div>
     </div>
   </div>
 
-  <!-- STEP 3 -->
-  <div class="section-header">
-    <div class="step-num">3</div>
-    <h2>Prepare nginx</h2>
-  </div>
+  <h2 id="step-3"><span class="num">3</span><span>Prepare nginx</span></h2>
 
   <div class="card">
-    <div class="card-head">3a — Install, but let Pacemaker run it <span class="tag tag-amber">Both nodes</span></div>
+    <h3 id="3a">3a — Install, but let Pacemaker run it <span class="tag">Both nodes</span></h3>
     <div class="card-body">
       <pre><span class="cmd">dnf install -y nginx</span>
 
@@ -228,14 +224,10 @@ Cluster has been successfully set up.</span>
     </div>
   </div>
 
-  <!-- STEP 4 -->
-  <div class="section-header">
-    <div class="step-num">4</div>
-    <h2>Create the cluster resources</h2>
-  </div>
+  <h2 id="step-4"><span class="num">4</span><span>Create the cluster resources</span></h2>
 
   <div class="card">
-    <div class="card-head">4a — Floating IP + web server as one group <span class="tag tag-blue">node1</span></div>
+    <h3 id="4a">4a — Floating IP + web server as one group <span class="tag">node1</span></h3>
     <div class="card-body">
       <pre><span class="comment"># The floating IP</span>
 <span class="cmd">pcs resource create VIP ocf:heartbeat:IPaddr2 \
@@ -264,14 +256,10 @@ Full List of Resources:
     </div>
   </div>
 
-  <!-- STEP 5 -->
-  <div class="section-header">
-    <div class="step-num cyan">5</div>
-    <h2>Test failover</h2>
-  </div>
+  <h2 id="step-5"><span class="num">5</span><span>Test failover</span></h2>
 
   <div class="card">
-    <div class="card-head">5a — Stop the active node</div>
+    <h3 id="5a">5a — Stop the active node</h3>
     <div class="card-body">
       <pre><span class="cmd">curl http://192.168.56.200</span>
 <span class="ok">&lt;h1&gt;Served from node1&lt;/h1&gt;</span>
@@ -286,7 +274,7 @@ Full List of Resources:
 <span class="comment"># Bring node1 back</span>
 <span class="cmd">pcs cluster start node1</span></pre>
       <div class="callout info">
-        <div class="callout-icon">ℹ</div>
+        <div class="callout-icon" aria-hidden="true"></div>
         <div>
           When node1 came back, the group moved back to node1 because of <code>prefers node1=50</code>.
           To keep it on node2 and avoid a second move, make resources "sticky" with a score higher than the
@@ -296,14 +284,10 @@ Full List of Resources:
     </div>
   </div>
 
-  <!-- PROBLEMS -->
-  <div class="section-header">
-    <div class="step-num" style="background:var(--red)">!</div>
-    <h2>Problems I hit and how I fixed them</h2>
-  </div>
+  <h2 id="problems-i-hit-and-how-i"><span>Problems I hit and how I fixed them</span></h2>
 
   <div class="card">
-    <div class="card-head">1 — pcs host auth: "Username and/or password is incorrect"</div>
+    <h3 id="1-pcs-host-auth-username-and">1 — pcs host auth: "Username and/or password is incorrect"</h3>
     <div class="card-body">
       <p><strong>Cause:</strong> the <code>hacluster</code> user has no password after install.</p>
       <pre><span class="comment"># On BOTH nodes, with the same password</span>
@@ -313,7 +297,7 @@ Full List of Resources:
   </div>
 
   <div class="card">
-    <div class="card-head">2 — node2 OFFLINE, "partition WITHOUT quorum"</div>
+    <h3 id="2-node2-offline-partition-without-quorum">2 — node2 OFFLINE, "partition WITHOUT quorum"</h3>
     <div class="card-body">
       <p><strong>Cause:</strong> <code>/etc/hosts</code> also mapped node names to the NAT address <code>10.0.2.15</code>, which every VM shares. Corosync resolved the names to the wrong network.</p>
       <pre><span class="comment"># What does the name really resolve to?</span>
@@ -326,7 +310,7 @@ Full List of Resources:
   </div>
 
   <div class="card">
-    <div class="card-head">3 — "nsscrypto: Digest does not match"</div>
+    <h3 id="3-nsscrypto-digest-does-not-match">3 — "nsscrypto: Digest does not match"</h3>
     <div class="card-body">
       <pre><span class="err">[KNET  ] nsscrypto: Digest does not match. Check crypto key and configuration.
 [KNET  ] rx: Unable to decrypt packet from 192.168.56.117:5405 (size 80)!</span></pre>
@@ -342,7 +326,7 @@ Full List of Resources:
   </div>
 
   <div class="card">
-    <div class="card-head">4 — WebServer "not installed" with ocf:heartbeat:nginx</div>
+    <h3 id="4-webserver-not-installed-with-ocf">4 — WebServer "not installed" with ocf:heartbeat:nginx</h3>
     <div class="card-body">
       <pre><span class="err">* WebServer start on node1 returned 'not installed'
 * WebServer start on node2 returned 'not installed'</span></pre>
@@ -360,18 +344,30 @@ Full List of Resources:
   </div>
 
   <div class="card">
-    <div class="card-head">5 — "invalid cluster property option 'default-resource-stickiness'"</div>
+    <h3 id="5-invalid-cluster-property-option-default">5 — "invalid cluster property option 'default-resource-stickiness'"</h3>
     <div class="card-body">
       <p><strong>Cause:</strong> stickiness is a resource default, not a cluster property, in current pcs versions.</p>
       <pre><span class="cmd">pcs resource defaults update resource-stickiness=100</span></pre>
     </div>
   </div>
 
+    <p class="built">Built from my terminal session · 2026-04-09</p>
+    <div class="next">
+      <a href="../tsql/">Next lab: T-SQL attribute updates</a>
+      <a href="../">All labs</a>
+    </div>
+  </article>
 </main>
 
-<footer>
-  <div>Pacemaker HA Web Cluster · <a href="../">← All projects</a></div>
-  <div>Built from my terminal session · 2026-04-09</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 Ioannis Kapsalis</div>
+    <ul>
+      <li><a href="mailto:kaps.j.8@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/ioannis-kapsalis-6bba95232/">LinkedIn</a></li>
+      <li><a href="https://github.com/jkapsalis">GitHub</a></li>
+    </ul>
+  </div>
 </footer>
 
 </body>

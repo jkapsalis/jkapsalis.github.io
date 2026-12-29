@@ -6,50 +6,62 @@
 <title>T-SQL Attribute Updates — Ioannis Kapsalis</title>
 <meta name="description" content="Two T-SQL tasks on an employee-attribute model, with before and after tables showing exactly what changed.">
 <link rel="stylesheet" href="../../assets/style.css">
-<link rel="stylesheet" href="../../assets/nav.css">
 </head>
 <body>
 
-<nav class="site-nav">
-  <div class="site-nav-inner">
-    <a class="site-brand" href="../../">jkapsalis<span>.github.io</span></a>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="site-brand" href="../../">Ioannis Kapsalis</a>
     <ul class="site-links">
-      <li><a href="../../">Home</a></li>
-      <li><a href="../../about/">About</a></li>
-      <li><a href="../" aria-current="page">Projects</a></li>
+      <li><a href="../../about/">About me</a></li>
+      <li><a href="../../projects/" aria-current="page">Projects / Labs</a></li>
+      <li><a href="../../experience/">Experience</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="page-header">
-  <div class="badge">Project · T-SQL</div>
+<header class="page-header"><div class="wrap">
   <h1>Employee Attributes<br>with <span>T-SQL</span></h1>
   <div class="meta">
-    Engine: <span>SQL Server</span>
-    Tool: <span>SSMS</span>
-    Tasks: <span>2 — cursor &amp; set-based</span>
+    <div>Engine: <span>SQL Server</span></div>
+    <div>Tool: <span>SSMS</span></div>
+    <div>Tasks: <span>2 — cursor &amp; set-based</span></div>
   </div>
-</header>
+  <p class="source"><a href="https://github.com/jkapsalis/T-sql-project">Source on GitHub</a></p>
+</div></header>
 
-<main>
+<main id="main" class="wrap guide">
+  <nav class="toc" aria-label="Steps in this lab">
+    <p>In this lab</p>
+    <ol class="steps">
+      <li><a href="#introduction"><span class="num"></span><span>Introduction</span></a></li>
+      <li><a href="#step-0"><span class="num">0</span><span>Starting data</span></a></li>
+      <li><a href="#step-1"><span class="num">1</span><span>Task 1 — Weight = Thin for everyone</span></a></li>
+      <li><a href="#step-2"><span class="num">2</span><span>Task 2 — Height = Short for supervisors</span></a></li>
+      <li><a href="#final-state"><span class="num"></span><span>Final state</span></a></li>
+      <li><a href="#cursor-vs-set-based"><span class="num"></span><span>Cursor vs set-based</span></a></li>
+    </ol>
+  </nav>
 
-  <!-- SCHEMA -->
+  <article>
   <div class="topology">
     <div class="topology-title">Data model</div>
     <div class="topo-row">
-      <div class="node blue">
+      <div class="node">
         <div class="node-label">Table</div>
         <div class="node-main">Employee</div>
         <div class="node-sub">EMP_Supervisor → EMP_ID</div>
       </div>
-      <div class="arrow side">↔</div>
-      <div class="node amber">
+      <div class="arrow both" aria-hidden="true"></div>
+      <div class="node key">
         <div class="node-label">Link table</div>
         <div class="node-main">EmployeeAttribute</div>
         <div class="node-sub">PK (employee, attribute)</div>
       </div>
-      <div class="arrow side">↔</div>
-      <div class="node cyan">
+      <div class="arrow both" aria-hidden="true"></div>
+      <div class="node">
         <div class="node-label">Table</div>
         <div class="node-main">Attribute</div>
         <div class="node-sub">name + value</div>
@@ -60,9 +72,8 @@
     </div>
   </div>
 
-  <!-- INTRO -->
-  <div class="card intro">
-    <div class="card-head">Introduction — What and why</div>
+  <div class="card">
+    <h2 id="introduction">Introduction — What and why</h2>
     <div class="card-body">
       <p>
         The database stores employees and free-form attributes such as <code>Height = Tall</code> or
@@ -81,14 +92,10 @@
     </div>
   </div>
 
-  <!-- STEP 0 -->
-  <div class="section-header">
-    <div class="step-num cyan">0</div>
-    <h2>Starting data</h2>
-  </div>
+  <h2 id="step-0"><span class="num">0</span><span>Starting data</span></h2>
 
   <div class="card">
-    <div class="card-head">0a — Org chart <span class="tag tag-blue">Employee</span></div>
+    <h3 id="0a">0a — Org chart <span class="tag">Employee</span></h3>
     <div class="card-body">
       <pre><span class="val">Greg</span>  <span class="comment">(no supervisor)</span>
 ├── <span class="val">Oleg</span>
@@ -101,7 +108,7 @@
   </div>
 
   <div class="card">
-    <div class="card-head">0b — Attributes before any script <span class="tag tag-amber">7 links</span></div>
+    <h3 id="0b">0b — Attributes before any script <span class="tag">7 links</span></h3>
     <div class="card-body">
       <div class="table-wrap">
         <table>
@@ -118,14 +125,10 @@
     </div>
   </div>
 
-  <!-- TASK 1 -->
-  <div class="section-header">
-    <div class="step-num">1</div>
-    <h2>Task 1 — Weight = Thin for everyone</h2>
-  </div>
+  <h2 id="step-1"><span class="num">1</span><span>Task 1 — Weight = Thin for everyone</span></h2>
 
   <div class="card">
-    <div class="card-head">1a — Cursor, one employee at a time <span class="tag tag-blue">1st_task_SQL_Query.sql</span></div>
+    <h3 id="1a">1a — Cursor, one employee at a time <span class="tag">1st_task_SQL_Query.sql</span></h3>
     <div class="card-body">
       <p>A cursor walks the Employee table. For each row it checks whether a Weight attribute exists, then updates or inserts. Everything runs in one transaction:</p>
       <pre><span class="kw">BEGIN TRANSACTION</span>;
@@ -158,7 +161,7 @@
   </div>
 
   <div class="card">
-    <div class="card-head">1b — The difference <span class="tag tag-cyan">before → after</span></div>
+    <h3 id="1b">1b — The difference <span class="tag">before → after</span></h3>
     <div class="card-body">
       <div class="table-wrap">
         <table>
@@ -175,14 +178,10 @@
     </div>
   </div>
 
-  <!-- TASK 2 -->
-  <div class="section-header">
-    <div class="step-num">2</div>
-    <h2>Task 2 — Height = Short for supervisors</h2>
-  </div>
+  <h2 id="step-2"><span class="num">2</span><span>Task 2 — Height = Short for supervisors</span></h2>
 
   <div class="card">
-    <div class="card-head">2a — Set-based, all supervisors at once <span class="tag tag-blue">2_task_SQL_QUERY.sql</span></div>
+    <h3 id="2a">2a — Set-based, all supervisors at once <span class="tag">2_task_SQL_QUERY.sql</span></h3>
     <div class="card-body">
       <p>
         No loop this time. The script finds (or creates) the <code>Height = Short</code> attribute once,
@@ -218,7 +217,7 @@ THE supervisors were updated with the new value: Height -> Short.</pre>
   </div>
 
   <div class="card">
-    <div class="card-head">2b — The difference <span class="tag tag-cyan">before → after</span></div>
+    <h3 id="2b">2b — The difference <span class="tag">before → after</span></h3>
     <div class="card-body">
       <div class="table-wrap">
         <table>
@@ -234,14 +233,10 @@ THE supervisors were updated with the new value: Height -> Short.</pre>
     </div>
   </div>
 
-  <!-- FINAL STATE -->
-  <div class="section-header">
-    <div class="step-num cyan">✓</div>
-    <h2>Final state</h2>
-  </div>
+  <h2 id="final-state"><span>Final state</span></h2>
 
   <div class="card">
-    <div class="card-head">After both scripts <span class="tag tag-cyan">10 links</span></div>
+    <h3 id="after-both-scripts-10-links">After both scripts <span class="tag">10 links</span></h3>
     <div class="card-body">
       <div class="table-wrap">
         <table>
@@ -258,14 +253,10 @@ THE supervisors were updated with the new value: Height -> Short.</pre>
     </div>
   </div>
 
-  <!-- CURSOR VS SET -->
-  <div class="section-header">
-    <div class="step-num amber">≠</div>
-    <h2>Cursor vs set-based</h2>
-  </div>
+  <h2 id="cursor-vs-set-based"><span>Cursor vs set-based</span></h2>
 
   <div class="card">
-    <div class="card-head">The difference between the two approaches</div>
+    <h3 id="the-difference-between-the-two-approaches">The difference between the two approaches</h3>
     <div class="card-body">
       <div class="table-wrap">
         <table>
@@ -278,7 +269,7 @@ THE supervisors were updated with the new value: Height -> Short.</pre>
         </table>
       </div>
       <div class="callout info">
-        <div class="callout-icon">ℹ</div>
+        <div class="callout-icon" aria-hidden="true"></div>
         <div>
           Task 1 changes the Attribute row itself. That is safe here because each attribute row belongs to one
           employee. If several employees shared one <code>Weight = Medium</code> row, updating it would change all of them.
@@ -288,11 +279,22 @@ THE supervisors were updated with the new value: Height -> Short.</pre>
     </div>
   </div>
 
+    <div class="next">
+      <a href="../saltstack/">Next lab: SaltStack master &amp; minions</a>
+      <a href="../">All labs</a>
+    </div>
+  </article>
 </main>
 
-<footer>
-  <div>T-SQL Attribute Updates · <a href="../">← All projects</a></div>
-  <div><a href="https://github.com/jkapsalis/T-sql-project">Source on GitHub ↗</a></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 Ioannis Kapsalis</div>
+    <ul>
+      <li><a href="mailto:kaps.j.8@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/ioannis-kapsalis-6bba95232/">LinkedIn</a></li>
+      <li><a href="https://github.com/jkapsalis">GitHub</a></li>
+    </ul>
+  </div>
 </footer>
 
 </body>

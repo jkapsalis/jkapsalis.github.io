@@ -3,132 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Me — Ioannis Kapsalis</title>
-<meta name="description" content="About Ioannis Kapsalis, Junior System Engineer based in Athens, Greece.">
+<title>About me — Ioannis Kapsalis</title>
+<meta name="description" content="Ioannis Kapsalis, System Engineer at Netcompany in Athens, Greece: what I work with, education and contact.">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/nav.css">
 </head>
 <body>
 
-<nav class="site-nav">
-  <div class="site-nav-inner">
-    <a class="site-brand" href="../">jkapsalis<span>.github.io</span></a>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="site-brand" href="../">Ioannis Kapsalis</a>
     <ul class="site-links">
-      <li><a href="../">Home</a></li>
-      <li><a href="./" aria-current="page">About</a></li>
-      <li><a href="../projects/">Projects</a></li>
+      <li><a href="../about/" aria-current="page">About me</a></li>
+      <li><a href="../projects/">Projects / Labs</a></li>
+      <li><a href="../experience/">Experience</a></li>
     </ul>
   </div>
 </nav>
 
-<header class="page-header">
-  <div class="badge">About me</div>
-  <h1>Hi, I'm <span>Ioannis</span></h1>
-  <div class="meta">
-    Role: <span>Junior System Engineer</span>
-    Company: <span>Netcompany</span>
-    Location: <span>Athens, Greece</span>
+<header class="page-header"><div class="wrap">
+  <h1>About me</h1>
+  <p class="lead">I'm Ioannis Kapsalis, a System Engineer at Netcompany in Athens. I work between system administration and DevOps. I call it DevOps on bare-metal: building Linux servers, automating how they are configured, and making them observable.</p>
+  <p class="lead">I learn by building. Each lab on this site starts as a few VMs or containers on my machine and ends as a written guide I can repeat later: the commands, the configuration, and the mistakes I hit along the way.</p>
+</div></header>
+
+<main id="main" class="wrap">
+  <section class="section">
+  <h2>What I work with, and where you can see it</h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Area</th><th>Tools</th><th>See it in</th></tr>
+    <tr><td>Linux and infrastructure</td><td>RHEL and Oracle Linux, AIX, LVM, SFTP jails, FreeIPA, Pacemaker and Corosync</td><td><a href="../projects/pacemaker/">Pacemaker lab</a>, <a href="../experience/#netcompany">Netcompany</a></td></tr>
+    <tr><td>Automation</td><td>SaltStack, PowerShell, Bash</td><td><a href="../projects/saltstack/">SaltStack lab</a></td></tr>
+    <tr><td>Containers and logging</td><td>Docker Compose, Elasticsearch, Kibana, Logstash, Filebeat, Zabbix</td><td><a href="../projects/elk-stack/">ELK Stack lab</a>, <a href="../experience/#netcompany">Netcompany</a></td></tr>
+    <tr><td>Security and PKI</td><td>HashiCorp Vault, OpenSSL, X.509 certificates, Keycloak</td><td><a href="../projects/vault-pki/">Vault PKI lab</a>, <a href="../experience/#cite-sa">Cite SA</a></td></tr>
+    <tr><td>Development and data</td><td>Python (FastAPI, Django, Flask), C#, ASP.NET, Airflow, T-SQL, MySQL, MongoDB</td><td><a href="../projects/tsql/">T-SQL lab</a>, <a href="../experience/#cite-sa">Cite SA</a></td></tr>
+    <tr><td>Cloud and infrastructure as code</td><td>Microsoft Azure, IBM Cloud, Terraform, Azure DevOps Pipelines</td><td><a href="../experience/#netcompany">Netcompany</a></td></tr>
+  </table>
   </div>
-</header>
+  </section>
 
-<main>
-
-  <!-- DRAFT: written from the GitHub profile. Edit freely. -->
-  <div class="card intro">
-    <div class="card-head">whoami</div>
-    <div class="card-body">
-      <p>
-        I'm Ioannis Kapsalis, a Junior System Engineer at <strong>Netcompany</strong>, based in Athens.
-        My work sits between system administration and DevOps — what I call <strong>DevOps on bare-metal</strong>:
-        building Linux servers, automating how they are configured, and making them observable.
-      </p>
-      <p>
-        I learn by building. Each lab on this site starts as a few VMs or containers on my machine
-        and ends as a written guide I can repeat later — the commands, the configuration, and the
-        mistakes I hit along the way.
-      </p>
-    </div>
-  </div>
-
-  <div class="section-header">
-    <div class="step-num cyan">⚙</div>
-    <h2>What I work with</h2>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <div class="card-head">Linux &amp; infrastructure</div>
-      <div class="card-body">
-        <ul class="checklist">
-          <li>RHEL / Oracle Linux</li>
-          <li>LVM storage</li>
-          <li>SFTP chroot jails</li>
-          <li>FreeIPA identity</li>
-          <li>Pacemaker / Corosync HA</li>
-        </ul>
+  <section class="section">
+  <h2>Education</h2>
+  <ul class="rows">
+    <li>
+      <div><h3>Piraeus University</h3><p>Piraeus, Greece</p><p class="side">Oct 2019 – Oct 2024</p></div>
+      <div>
+        <h3>Bachelor in Digital Systems</h3>
+        <p class="plain">Thesis: a machine learning model, trained on email data, that classifies emails and flags phishing attempts, with research on how the human factor in phishing attacks has evolved.</p>
       </div>
-    </div>
+    </li>
+  </ul>
+  </section>
 
-    <div class="card">
-      <div class="card-head">Automation</div>
-      <div class="card-body">
-        <ul class="checklist">
-          <li>SaltStack</li>
-          <li>PowerShell</li>
-          <li>Bash</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">Containers &amp; logging</div>
-      <div class="card-body">
-        <ul class="checklist">
-          <li>Docker Compose</li>
-          <li>Elasticsearch &amp; Kibana</li>
-          <li>Logstash &amp; Filebeat</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">Security &amp; PKI</div>
-      <div class="card-body">
-        <ul class="checklist">
-          <li>HashiCorp Vault</li>
-          <li>OpenSSL</li>
-          <li>X.509 certificates</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">Development &amp; data</div>
-      <div class="card-body">
-        <ul class="checklist">
-          <li>Python (FastAPI, Django, Flask)</li>
-          <li>T-SQL</li>
-          <li>MongoDB</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-header">
-    <div class="step-num">@</div>
-    <h2>Find me</h2>
-  </div>
-
+  <section class="section" id="contact">
+  <h2>Contact</h2>
   <div class="actions">
-    <a class="btn primary" href="https://github.com/jkapsalis">GitHub ↗</a>
-    <a class="btn" href="../projects/">See my projects →</a>
+    <a class="btn primary" href="mailto:kaps.j.8@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/ioannis-kapsalis-6bba95232/">LinkedIn</a>
+    <a class="btn" href="https://github.com/jkapsalis">GitHub</a>
   </div>
-
+  </section>
 </main>
 
-<footer>
-  <div>© 2026 Ioannis Kapsalis</div>
-  <div><a href="https://github.com/jkapsalis">github.com/jkapsalis</a></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 Ioannis Kapsalis</div>
+    <ul>
+      <li><a href="mailto:kaps.j.8@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/ioannis-kapsalis-6bba95232/">LinkedIn</a></li>
+      <li><a href="https://github.com/jkapsalis">GitHub</a></li>
+    </ul>
+  </div>
 </footer>
 
 </body>
