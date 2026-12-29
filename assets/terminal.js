@@ -7,6 +7,7 @@
 
   const pages = { about: 'about/', experience: 'experience/', labs: 'projects/', projects: 'projects/' };
   const labs = ['elk-stack', 'pacemaker', 'saltstack', 'tsql', 'vault-pki'];
+  const folder = name => Object.hasOwn(pages, name) || labs.some(l => name === `labs/${l}` || name === `projects/${l}`);
   const intro = [...lines.children];
   const log = intro.slice(intro.findIndex(p => p.textContent === '{'), -1); // jkapsalis.log, as the intro shows it
 
@@ -50,11 +51,12 @@
       'systemctl status api    the api is down, see why',
       'systemctl restart api   fix it, then curl it again',
       'clear                   clean the screen',
+      'Tab                     finish the word you are typing',
     ].join('\n')),
     ls: ([name]) => {
       if (!name || name === '.' || name === '~') say('about  experience  jkapsalis.log  labs');
       else if (name === 'labs' || name === 'projects') say(labs.join('  '));
-      else if (Object.hasOwn(pages, name)) say('index.html');
+      else if (folder(name)) say('index.html');
       else if (name === 'jkapsalis.log') say(name);
       else missing('ls', name);
     },
@@ -63,7 +65,7 @@
     cat: ([name]) => {
       if (name === 'jkapsalis.log') lines.append(...log.map(p => p.cloneNode(true)));
       else if (!name) say('usage: cat jkapsalis.log');
-      else if (Object.hasOwn(pages, name)) say(`cat: ${name}: Is a directory`, 'bad');
+      else if (folder(name)) say(`cat: ${name}: Is a directory`, 'bad');
       else missing('cat', name);
     },
     ping: words => {
@@ -120,12 +122,43 @@
     exit: () => say('you can tap, but you cannot exit.'),
   };
 
-  function run(line) {
+  // What Tab can put in place of the last word
+  function choices(before, word) {
+    const [cmd, ...words] = before.filter((w, i) => i || w !== 'sudo');
+    if (!cmd) return Object.keys(commands);
+    const dirs = ['about/', 'experience/', 'labs/', ...(word.startsWith('labs/') ? labs.map(l => `labs/${l}/`) : [])];
+    if (cmd === 'cd' || cmd === 'open') return dirs;
+    if (cmd === 'ls' || cmd === 'cat') return [...dirs, 'jkapsalis.log'];
+    if (cmd === 'systemctl') return words.length ? ['api'] : ['status', 'restart', 'start', 'stop', 'is-active', 'is-failed'];
+    if (cmd === 'journalctl') return ['api'];
+    if (cmd === 'ping' || cmd === 'ssh') return ['web01'];
+    if (cmd === 'curl') return ['http://web01/health'];
+    return [];
+  }
+
+  function complete() {
+    const before = input.value.trimStart().split(/\s+/);
+    const word = before.pop();
+    const found = choices(before, word).filter(c => c.startsWith(word) && c !== word);
+    if (!found.length) return;
+    let same = found[0];
+    while (!found.every(c => c.startsWith(same))) same = same.slice(0, -1);
+    if (found.length === 1 && !same.endsWith('/')) same += ' ';
+    if (same === word) { echo(input.value); say(found.join('  ')); }
+    else input.value = [...before, same].join(' ');
+  }
+
+  // Leaves a typed line on the screen, after its $
+  function echo(line) {
     const typed = prompt.cloneNode(true);
     const span = document.createElement('span');
     span.textContent = line;
     typed.querySelector('input').replaceWith(span);
     lines.append(typed);
+  }
+
+  function run(line) {
+    echo(line);
     if (!line) return;
     history.push(line);
     at = history.length;
@@ -153,6 +186,10 @@
       run(input.value.trim());
       input.value = '';
       input.placeholder = '';
+      screen.scrollTop = screen.scrollHeight;
+    } else if (e.key === 'Tab' && !e.shiftKey && input.value.trim()) { // on an empty line Tab still moves on to the next link
+      e.preventDefault();
+      complete();
       screen.scrollTop = screen.scrollHeight;
     } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault();

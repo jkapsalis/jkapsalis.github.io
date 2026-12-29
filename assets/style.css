@@ -117,7 +117,7 @@ main > .section:first-child { padding-top: 1.5rem; }
 .hero .actions { position: absolute; left: calc(2.5vw / var(--far)); bottom: 48px; flex-direction: column; }
 .hero .btn { font-size: 1.2rem; }
 
-.terminal { padding: 1rem 1.5rem; background: #0f0f16; border: 2px dashed var(--pink); color: #eaffc2; font: 400 1.15rem/27px var(--mono); white-space: nowrap; overflow: hidden; }
+.terminal { position: relative; padding: 1rem 1.5rem; background: #0f0f16; border: 2px dashed var(--pink); color: #eaffc2; font: 400 1.15rem/27px var(--mono); white-space: nowrap; overflow: hidden; }
 /* Eight lines show at a time; without motion they can be scrolled */
 .terminal .screen { height: 216px; overflow-y: auto; }
 .terminal b { color: var(--pink); font-weight: 400; margin-right: 0.6rem; }
