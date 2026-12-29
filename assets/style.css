@@ -99,19 +99,21 @@ main > .section:first-child { padding-top: 1.5rem; }
 /* Main screen */
 /* --far zooms the whole main screen out: 1 is close, lower is further away.
    Left half: photo, name, buttons. Right half: both matches, standing on the terminal */
-.hero { --far: 0.72; zoom: var(--far); --h: calc((100vh - var(--nav-h)) / var(--far)); display: grid; grid-template-columns: auto auto; justify-content: center; gap: 90px; box-sizing: border-box; min-height: var(--h); padding: 26px 0 48px; overflow: clip; }
+.hero { --far: 0.72; zoom: var(--far); position: relative; --h: calc((100vh - var(--nav-h)) / var(--far)); display: grid; grid-template-columns: auto auto; justify-content: center; gap: 90px; box-sizing: border-box; min-height: var(--h); padding: 26px 0 48px; overflow: clip; }
 .who { --w: min(var(--h) * 0.77, 37vw / var(--far)); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: var(--w); }
 .what { display: flex; flex-direction: column; justify-content: flex-end; min-width: 730px; }
 
-/* The full photo is 844x944; a lower screen hides some of the sky, never the cat */
-.photo { position: relative; flex: 1 1 320px; width: 100%; max-height: calc(var(--w) * 944 / 844); background: url("cat.jpg") 50% 100% / cover; clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+/* The photo fills the whole screen. cat-wide.jpg is 1920x944: the photo on the left, its sky, forest and lake
+   carried on to the right, where it fades to dark behind the matches and the terminal */
+.home .site-nav { background: none; }
+.photo { --u: calc(max(100vw / 1920, 100vh / 944) / var(--far)); position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(rgb(8 8 12 / 0.8), transparent 7rem), linear-gradient(90deg, transparent 32%, rgb(8 8 12 / 0.25) 38%, rgb(8 8 12 / 0.76) 46%, rgb(8 8 12 / 0.9) 54%), url("cat-wide.jpg") 0 100% / cover; }
 /* Falling petals. --x and --y are where each one starts, in photo pixels; --u is one photo pixel.
    Each one falls out at the bottom and comes back at the top */
-.photo i { --u: calc(var(--w) / 844); --f: calc((var(--y) + 80) / 1104); position: absolute; left: calc((var(--x) - 40) * var(--u)); bottom: calc((904 - var(--y)) * var(--u)); width: calc(80 * var(--u)); height: calc(80 * var(--u)); background: url("petals.png") calc(var(--p) / 3 * 100%) 0 / 400% 100%; }
+.photo i { --f: calc((var(--y) + 80) / 1104); position: absolute; left: calc((var(--x) - 40) * var(--u)); bottom: calc((904 - var(--y)) * var(--u)); width: calc(80 * var(--u)); height: calc(80 * var(--u)); background: url("petals.png") calc(var(--p) / 3 * 100%) 0 / 400% 100%; }
 
 /* The name is in the top bar; this heading is only for screen readers and search engines */
 .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.hero .actions { justify-content: center; margin-top: 30px; }
+.hero .actions { position: absolute; left: calc(2.5vw / var(--far)); bottom: 48px; flex-direction: column; }
 .hero .btn { font-size: 1.2rem; }
 
 .terminal { padding: 1rem 1.5rem; background: #0f0f16; border: 2px dashed var(--pink); color: #eaffc2; font: 400 1.15rem/27px var(--mono); white-space: nowrap; overflow: hidden; }
@@ -137,7 +139,7 @@ main > .section:first-child { padding-top: 1.5rem; }
 @media (resolution: 1.25dppx) { .roll { --pixel: calc(1px / 1.25); } }
 @media (resolution: 1.5dppx) { .roll { --pixel: calc(1px / 1.5); } }
 @media (resolution: 1.75dppx) { .roll { --pixel: calc(1px / 1.75); } }
-@media (max-width: 1120px) { .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; } .who { --w: min(640px, 90vw / var(--far)); } .photo { flex: none; aspect-ratio: 844 / 944; } .what { min-width: 0; max-width: 100%; } .roll { --px: clamp(2px, (100vw - 40px) / 176, 4px); } }
+@media (max-width: 1120px) { .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; } .who { --w: min(640px, 90vw / var(--far)); } .hero .actions { position: static; flex-direction: row; } .what { min-width: 0; max-width: 100%; } .roll { --px: clamp(2px, (100vw - 40px) / 176, 4px); } }
 
 @media (prefers-reduced-motion: no-preference) {
   .roll { animation: roll calc(var(--n) * 0.11s) steps(var(--n), jump-none) infinite; }
