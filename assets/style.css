@@ -104,9 +104,9 @@ main > .section:first-child { padding-top: 1.5rem; }
 .what { display: flex; flex-direction: column; justify-content: flex-end; min-width: 730px; }
 
 /* The photo fills the whole screen. cat-wide.jpg is 1920x944: the photo on the left, its sky, forest and lake
-   carried on to the right, where it fades to dark behind the matches and the terminal */
+   carried on to the right, already faded to dark, with the tree hanging behind the matches and the terminal */
 .home .site-nav { background: none; }
-.photo { --u: calc(max(100vw / 1920, 100vh / 944) / var(--far)); position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(rgb(8 8 12 / 0.8), transparent 7rem), linear-gradient(90deg, transparent 32%, rgb(8 8 12 / 0.25) 38%, rgb(8 8 12 / 0.76) 46%, rgb(8 8 12 / 0.9) 54%), url("cat-wide.jpg") 0 100% / cover; }
+.photo { --u: calc(max(100vw / 1920, 100vh / 944) / var(--far)); position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(rgb(8 8 12 / 0.84), rgb(8 8 12 / 0.7) 4rem, transparent 10rem), url("cat-wide.jpg") 0 100% / cover; }
 /* Falling petals. --x and --y are where each one starts, in photo pixels; --u is one photo pixel.
    Each one falls out at the bottom and comes back at the top */
 .photo i { --f: calc((var(--y) + 80) / 1104); position: absolute; left: calc((var(--x) - 40) * var(--u)); bottom: calc((904 - var(--y)) * var(--u)); width: calc(80 * var(--u)); height: calc(80 * var(--u)); background: url("petals.png") calc(var(--p) / 3 * 100%) 0 / 400% 100%; }
