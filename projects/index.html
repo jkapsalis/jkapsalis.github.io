@@ -17,7 +17,7 @@
 <link rel="icon" href="../assets/icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body class="labs">
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -40,6 +40,7 @@
 <main id="main" class="wrap">
   <section class="index-lab">
     <div>
+      <div class="logos" aria-hidden="true"><img src="../assets/logos/salt.svg" alt="" title="Salt"><img src="../assets/logos/oracle.svg" alt="" title="Oracle Linux"></div>
       <h2><a href="saltstack/">SaltStack master &amp; minions</a></h2>
       <p>Install a Salt master on Oracle Linux, connect minion VMs, accept their keys and run remote commands from one place. Groundwork for central package and update policies.</p>
       <p class="stack">SaltStack, Oracle Linux 9.5, firewalld, dnf</p>
@@ -61,6 +62,7 @@
   </section>
   <section class="index-lab">
     <div>
+      <div class="logos" aria-hidden="true"><img src="../assets/logos/elasticsearch.svg" alt="" title="Elasticsearch"><img src="../assets/logos/logstash.svg" alt="" title="Logstash"><img src="../assets/logos/kibana.svg" alt="" title="Kibana"><img src="../assets/logos/beats.svg" alt="" title="Filebeat"><img src="../assets/logos/docker.svg" alt="" title="Docker"></div>
       <h2><a href="elk-stack/">ELK Stack + Filebeat on Docker</a></h2>
       <p>A single-command Elasticsearch, Logstash, Kibana and Filebeat lab. Filebeat ships Docker container logs and host syslog through a Logstash pipeline into Elasticsearch.</p>
       <p class="stack">Elasticsearch 8.13, Logstash, Kibana, Filebeat, Docker Compose</p>
@@ -85,6 +87,7 @@
   </section>
   <section class="index-lab">
     <div>
+      <div class="logos" aria-hidden="true"><img src="../assets/logos/vault.svg" alt="" title="HashiCorp Vault"><img src="../assets/logos/powershell.svg" alt="" title="PowerShell"><img src="../assets/logos/openssl.svg" alt="" title="OpenSSL" class="word"><img src="../assets/logos/docker.svg" alt="" title="Docker"></div>
       <h2><a href="vault-pki/">Vault PKI Interface Manager</a></h2>
       <p>One PowerShell script runs a local certificate authority on HashiCorp Vault. It starts Vault in Docker, builds the CA, and issues, revokes and exports certificates from a menu.</p>
       <p class="stack">HashiCorp Vault, PowerShell, OpenSSL, Docker</p>
@@ -107,6 +110,7 @@
   </section>
   <section class="index-lab">
     <div>
+      <div class="logos" aria-hidden="true"><img src="../assets/logos/clusterlabs.svg" alt="" title="Pacemaker"><img src="../assets/logos/nginx.svg" alt="" title="nginx"><img src="../assets/logos/oracle.svg" alt="" title="Oracle Linux"></div>
       <h2><a href="pacemaker/">Pacemaker HA web cluster</a></h2>
       <p>Two Oracle Linux nodes share a floating IP. Pacemaker runs nginx on the active node and moves it to the standby when that node fails. Includes the problems I hit and their fixes.</p>
       <p class="stack">Pacemaker, Corosync, pcs, nginx, Oracle Linux 9</p>
@@ -130,6 +134,7 @@
   </section>
   <section class="index-lab">
     <div>
+      <div class="logos" aria-hidden="true"><img src="../assets/logos/sql-server.svg" alt="" title="SQL Server"></div>
       <h2><a href="tsql/">T-SQL attribute updates</a></h2>
       <p>Two SQL Server tasks on an employee-attribute model, one with a cursor and one set-based, with before and after tables that show exactly what changed.</p>
       <p class="stack">T-SQL, SQL Server, SSMS</p>

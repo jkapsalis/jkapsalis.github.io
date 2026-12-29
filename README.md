@@ -16,7 +16,7 @@ projects/elk-stack/         ELK Stack + Filebeat on Docker
 projects/vault-pki/         Vault PKI Interface Manager (+ the script)
 projects/pacemaker/         Pacemaker HA web cluster
 projects/tsql/              T-SQL attribute updates
-assets/                     Shared CSS, fonts, the photo and the BJJ dot videos
+assets/                     Shared CSS, fonts, the photo, the tool logos and the BJJ dot videos
 ```
 
 Plain HTML and CSS, plus one small script for the terminal (`assets/terminal.js`) and a few lines on the experience page that count the months of the current job. No build step. Preview locally:
@@ -24,3 +24,5 @@ Plain HTML and CSS, plus one small script for the terminal (`assets/terminal.js`
 ```bash
 python3 -m http.server 8000
 ```
+
+Tool logos come from [Devicon](https://devicon.dev) (MIT), [Simple Icons](https://simpleicons.org) (CC0) and [ClusterLabs](https://clusterlabs.org). They are trademarks of their owners.
