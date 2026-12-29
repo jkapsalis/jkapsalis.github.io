@@ -269,10 +269,11 @@ main > .section:first-child { padding-top: 1.5rem; }
 .rows .plain { margin-top: 0.35rem; }
 
 /* Jobs along a line. The coloured part of the line grows as the page scrolls */
-.timeline { position: relative; list-style: none; padding: 0; margin-block: 0.5rem 3.5rem; view-timeline: --jobs; view-timeline-inset: 75% 25%; }
+/* The line fills up to a point 8rem above the window's bottom edge. The footer is taller than that, so the end is always reached */
+.timeline { position: relative; list-style: none; padding: 0; margin-block: 0.5rem 3.5rem; view-timeline: --jobs; view-timeline-inset: calc(100% - 8rem) 8rem; }
 .timeline::before, .timeline::after { content: ""; position: absolute; left: calc(15rem + 2rem - 1px); top: 0.9rem; bottom: 0; width: 2px; background: var(--border); }
 .timeline::after { background: var(--accent); transform: scaleY(0); transform-origin: top; }
-.timeline > li { position: relative; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 4rem; view-timeline: --job; view-timeline-inset: 75% 25%; }
+.timeline > li { position: relative; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 4rem; view-timeline: --job; view-timeline-inset: calc(100% - 8rem) 8rem; }
 .timeline > li + li { margin-top: 2.75rem; }
 .timeline > li::before { content: ""; position: absolute; z-index: 1; left: calc(15rem + 2rem - 6px); top: 0.55rem; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--line); border-radius: 50%; background: var(--ink); }
 .timeline > li:first-child::before { border-color: var(--accent); background: var(--accent); }
