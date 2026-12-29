@@ -7,7 +7,7 @@ Live at <https://jkapsalis.github.io/>
 ## Structure
 
 ```
-index.html                  Main screen: photo and links on the left; BJJ videos and terminal on the right
+index.html                  Main screen: photo and links on the left; BJJ videos and a terminal you can type in on the right
 about/                      About me: skills, education, contact
 experience/                 Work experience
 projects/                   All labs with their steps
@@ -19,7 +19,7 @@ projects/tsql/              T-SQL attribute updates
 assets/                     Shared CSS, fonts, the photo and the BJJ dot videos
 ```
 
-Plain HTML and CSS, no build step. Preview locally:
+Plain HTML and CSS, plus one small script for the terminal (`assets/terminal.js`). No build step. Preview locally:
 
 ```bash
 python3 -m http.server 8000

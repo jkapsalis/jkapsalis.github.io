@@ -142,6 +142,18 @@ main > .section:first-child { padding-top: 1.5rem; }
 @media (resolution: 1.75dppx) { .roll { --pixel: calc(1px / 1.75); } }
 @media (max-width: 1120px) { .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; } .who { --w: min(640px, 90vw / var(--far)); } .hero .actions { position: static; flex-direction: row; } .what { min-width: 0; max-width: 100%; } .roll { --px: clamp(2px, (100vw - 40px) / 176, 4px); } }
 
+/* Typing in the terminal: terminal.js adds .live when the intro is over, or when someone clicks it or types */
+.terminal.live { cursor: text; }
+.terminal.live .screen { overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.terminal.live .lines, .terminal.live p, .terminal.live .in span { animation: none; }
+.terminal.live p { height: auto; min-height: 27px; visibility: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal.live .in { display: flex; align-items: baseline; }
+.terminal.live .in span { width: auto; min-width: 0; white-space: pre-wrap; }
+.terminal.live .in i { display: none; }
+.terminal input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--bright); font: inherit; caret-color: var(--pink); }
+.terminal input::placeholder { color: var(--dim); opacity: 1; }
+.terminal:focus-within { border: 2px solid var(--lime); }
+
 @media (prefers-reduced-motion: no-preference) {
   .roll { animation: roll calc(var(--n) * 0.11s) steps(var(--n), jump-none) infinite; }
   .roll:hover { animation-play-state: paused; }
